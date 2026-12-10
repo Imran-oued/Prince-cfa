@@ -2418,6 +2418,77 @@ export const products = [
     "desc": "Le smartphone le plus puissant et autonome au monde : écran 6,9 pouces, batterie colossale 5567 mAh, capteur à ouverture mécanique et puce A20 Pro."
   },
   {
+    "id": "pcfa-18duo",
+    "name": "iPhone 18 Duo",
+    "category": "phones",
+    "warranty": "Garantie 1 Mois",
+    "brand": "Iphones",
+    "condition": "neuf",
+    "inStock": true,
+    "stock": 10,
+    "price": 2500000,
+    "shortDesc": "Le tout premier iPhone pliable d'Apple : écran interne 7,6\" Super Retina XDR sans pli visible, écran externe 5,4\", puce Apple A20 Pro, 12 Go RAM et châssis Titane Grade 5.",
+    "image": "/products/apple/iphone-18-duo-nightsky.jpg",
+    "rating": 5,
+    "colors": [
+      "Night Sky (Noir Nuit)",
+      "Star White (Blanc Étoile)"
+    ],
+    "simPricing": {
+      "sim_and_esim": {
+        "enabled": true,
+        "delta": 0,
+        "label": "1 e-sim+1 sim physique"
+      }
+    },
+    "storageOptions": [
+      {
+        "capacity": "256 Go",
+        "price": 2500000
+      }
+    ],
+    "variants": [
+      {
+        "id": "sim_and_esim-256_Go-Night_Sky",
+        "simType": "1 e-sim+1 sim physique",
+        "simTypeId": "sim_and_esim",
+        "storage": "256 Go",
+        "color": "Night Sky (Noir Nuit)",
+        "price": 2500000,
+        "active": true
+      },
+      {
+        "id": "sim_and_esim-256_Go-Star_White",
+        "simType": "1 e-sim+1 sim physique",
+        "simTypeId": "sim_and_esim",
+        "storage": "256 Go",
+        "color": "Star White (Blanc Étoile)",
+        "price": 2500000,
+        "active": true
+      }
+    ],
+    "images": [
+      "/products/apple/iphone-18-duo-nightsky.jpg",
+      "/products/apple/iphone-18-duo-starwhite.jpg",
+      "/products/apple/iphone-18-duo-folded.jpg"
+    ],
+    "specs": {
+      "model": "iPhone 18 Duo (iPhone Duo Pliable)",
+      "storage": "256 Go",
+      "ram": "12",
+      "batteryCapacity": 4883,
+      "screen": "7.6\" Super Retina XDR Pliable sans pli (1878×2670, nano-texture anti-reflet, 120Hz ProMotion 3000 nits) + Externe 5.4\" OLED",
+      "processor": "Puce Apple A20 Pro (CPU 6 cœurs, GPU 7 cœurs Ray Tracing, Double Neural Engine 16 cœurs + Chambre à vapeur)",
+      "camera": "Double Fusion 48MP (Principal f/1.6 OIS + Ultra grand-angle 120° f/2.2), Vidéo 4K 120 i/s Dolby Vision, Duo Preview & Caméra FaceTime sous l'écran",
+      "network": "5G",
+      "materials": "Châssis et charnière en Titane Grade 5 micro-billé, verre Ceramic Shield",
+      "waterproof": "IP68 (immersion jusqu'à 6 mètres pendant 30 minutes)",
+      "connectivity": "Modem Apple C2, Wi-Fi 7 tri-bande, Bluetooth 6.0, UWB 2e gén., USB-C (50% en 20 min), MagSafe, Qi2 & Satellite"
+    },
+    "accessories": "Câble de charge USB-C officiel, Documentation Apple, Extracteur de SIM",
+    "desc": "Nouveauté historique chez Apple : l'iPhone 18 Duo (iPhone Duo) inaugure le tout premier smartphone pliable format livre de la marque. Doté d'un châssis et d'une charnière haute précision en Titane Grade 5 (résistant à l'eau IP68), il passe d'un format passeport ultra-maniable avec écran externe OLED de 5,4 pouces à une vaste toile de travail Super Retina XDR de 7,6 pouces ProMotion 120Hz (3000 nits) avec finition nano-texturée anti-reflet et sans pli visible. Propulsé par la puce Apple A20 Pro avec chambre à vapeur, 12 Go de RAM LPDDR5X et iOS 27 optimisé pour le multitâche Split View, le mode posé autonome et Apple Intelligence, il prend même en charge l'Apple Pencil (USB-C). Côté photo, son double capteur 48MP Fusion offre la vidéo 4K 120 i/s Dolby Vision et le mode exclusif Duo Preview sur l'écran externe, le tout alimenté par une double batterie de 4 883 mAh avec charge rapide USB-C et MagSafe."
+  },
+  {
     "id": "pcfa-pixel6a",
     "name": "Google Pixel 6a",
     "category": "phones",
