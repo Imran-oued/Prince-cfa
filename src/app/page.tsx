@@ -1048,40 +1048,45 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Slide 2 : Mise en avant exclusive iPhone 18 Duo */}
+              {/* Slide 2 : Mise en avant éditoriale iPhone 18 Duo (affichage distinct du catalogue) */}
               <div className="w-full flex-shrink-0 flex items-center justify-center px-1 sm:px-10 py-2">
-                <div className="w-full max-w-4xl rounded-3xl bg-white border border-[#E8E4DC] shadow-sm p-5 sm:p-8 flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-10">
-                  {/* Visuel Studio iPhone 18 Duo */}
+                <div className="w-full max-w-4xl rounded-3xl bg-gradient-to-br from-zinc-950 via-zinc-900 to-stone-900 border border-gold/30 shadow-md p-5 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5 sm:gap-8 text-white relative overflow-hidden">
+                  <div className="absolute -top-20 -left-20 w-56 h-56 rounded-full bg-gold/10 blur-3xl pointer-events-none" />
+
+                  {/* Visuel éditorial lifestyle (différent du détouré catalogue) */}
                   <button
                     type="button"
                     onClick={() => iphone18DuoProduct && handleOpenProduct(iphone18DuoProduct)}
-                    className="relative w-40 h-48 sm:w-56 sm:h-64 flex-shrink-0 rounded-2xl bg-white border border-[#E8E4DC] p-2 flex items-center justify-center overflow-hidden shadow-sm group cursor-pointer"
+                    className="relative w-full sm:w-72 h-44 sm:h-60 flex-shrink-0 rounded-2xl overflow-hidden border border-white/15 shadow-lg group cursor-pointer"
                     aria-label="Voir l'iPhone 18 Duo"
                   >
                     <img
-                      src={iphone18DuoProduct?.image || "/products/apple/iphone-18-duo-nightsky-v2.jpg"}
-                      alt="iPhone 18 Duo"
-                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                      src="/products/apple/iphone-18-duo-hero.jpg"
+                      alt="iPhone 18 Duo Édition Night Sky Pliable"
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                     />
+                    <span className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-gold/40 text-gold text-[10px] font-bold uppercase tracking-wider">
+                      Night Sky • Pliable
+                    </span>
                   </button>
 
-                  {/* Infos & CTA */}
-                  <div className="flex flex-col items-center sm:items-start text-center sm:text-left space-y-3 max-w-lg">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/10 border border-gold/30 text-gold text-[11px] font-extrabold uppercase tracking-widest">
+                  {/* Infos & Mention */}
+                  <div className="flex flex-col items-center sm:items-start text-center sm:text-left space-y-3 max-w-lg z-10">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-[11px] font-extrabold uppercase tracking-widest">
                       <Sparkles className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
                       <span>Nouveauté Exclusive • 1er iPhone Pliable</span>
                     </span>
 
-                    <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-900">
-                      iPhone 18 <span className="text-transparent bg-clip-text bg-gradient-to-br from-gold to-yellow-600">Duo</span>
+                    <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+                      iPhone 18 <span className="text-transparent bg-clip-text bg-gradient-to-br from-gold to-yellow-400">Duo</span>
                     </h2>
 
-                    <p className="text-xs sm:text-base text-zinc-600 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                       Écran pliable 7,6&quot; Super Retina XDR sans pli, écran externe 5,4&quot;, puce Apple A20 Pro et châssis Titane Grade 5.
                     </p>
 
-                    <div className="text-xl sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-gold via-amber-600 to-yellow-600">
-                      {formatPrice(iphone18DuoProduct?.price || 2500000)} FCFA
+                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-gold/15 border border-gold/40 text-sm sm:text-base font-extrabold text-amber-300">
+                      <span>Obtenir votre iPhone 18 Duo à partir de {formatPrice(iphone18DuoProduct?.price || 2500000)} FCFA</span>
                     </div>
 
                     <div className="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-3">
@@ -1102,7 +1107,7 @@ export default function Home() {
                           const target = document.getElementById('produits');
                           if (target) target.scrollIntoView({ behavior: 'smooth' });
                         }}
-                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white hover:bg-gold/10 text-zinc-900 hover:text-gold border border-[#E8E4DC] hover:border-gold/50 font-bold text-xs sm:text-sm tracking-wider uppercase shadow-sm transition-all duration-300 cursor-pointer"
+                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 cursor-pointer"
                       >
                         <span>Tous les iPhones</span>
                       </button>
