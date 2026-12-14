@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Prince CFA Mall",
+    title: "Mall des iPhones",
   },
 };
 
@@ -57,8 +57,8 @@ export default function RootLayout({
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="shortcut icon" href="/favicon.ico" />
-        <meta name="apple-mobile-web-app-title" content="Prince CFA Mall" />
-        <meta name="application-name" content="Prince CFA Mall" />
+        <meta name="apple-mobile-web-app-title" content="Mall des iPhones" />
+        <meta name="application-name" content="Mall des iPhones" />
       </head>
       <body suppressHydrationWarning className="min-h-full flex flex-col bg-[#F5F3EE] text-[#18181B]">
         {children}

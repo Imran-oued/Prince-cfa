@@ -947,7 +947,7 @@ export default function Home() {
         {/* Section Hero Percutante */}
         <div className="space-y-6 py-12 sm:py-16 text-center animate-in slide-in-from-bottom-8 duration-1000 fade-in max-w-4xl mx-auto">
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-zinc-900 drop-shadow-sm">
-            PRINCE <span className="text-transparent bg-clip-text bg-gradient-to-br from-gold to-yellow-600">CFA</span> MALL
+            MALL DES <span className="text-transparent bg-clip-text bg-gradient-to-br from-gold to-yellow-600">IPHONES</span>
           </h1>
           
           <div className="space-y-3">
