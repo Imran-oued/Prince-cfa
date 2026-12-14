@@ -298,20 +298,20 @@ function ProductCardItem({
           onOpen(product);
         }
       }}
-      className="p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl flex flex-row items-stretch transition-all duration-300 hover:shadow-md hover:border-gold/50 hover:-translate-y-0.5 active:scale-[0.99] group relative overflow-hidden bg-white border border-[#E8E4DC] shadow-sm gap-2.5 sm:gap-4 cursor-pointer w-full max-w-full min-w-0 box-border"
+      className="flex flex-row items-stretch transition-colors duration-200 hover:bg-[#FAF9F6] active:bg-[#F5F3EE] group relative overflow-hidden bg-white cursor-pointer w-full max-w-full min-w-0 box-border"
     >
-      {/* 1. Colonne GAUCHE : Image Grande & Immersive Format Amazon */}
+      {/* 1. Colonne GAUCHE : Image Épurée Sans Cadre Style Amazon */}
       <div 
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className={`w-[42%] min-w-[135px] max-w-[165px] sm:w-52 sm:max-w-none md:w-60 min-h-[175px] sm:min-h-[210px] flex-shrink-0 rounded-xl sm:rounded-2xl ${imgBg.containerClass} ${imgBg.isBlack ? '' : 'border border-[#E8E4DC]'} overflow-hidden flex items-center justify-center p-1 sm:p-2 relative shadow-sm group/img select-none cursor-pointer`}
+        className={`w-[42%] min-w-[138px] max-w-[172px] sm:w-52 sm:max-w-none md:w-56 min-h-[172px] sm:min-h-[205px] flex-shrink-0 ${imgBg.isBlack ? 'bg-black' : 'bg-[#F7F6F3]'} overflow-hidden flex items-center justify-center p-2.5 sm:p-4 relative group/img select-none cursor-pointer`}
       >
         {activeImage?.length > 4 ? (
           <img 
             key={activeImage}
             src={activeImage} 
             alt={product.name} 
-            className="w-full h-full object-contain object-center group-hover/img:scale-105 transition-transform duration-300 animate-in fade-in" 
+            className={`w-full h-full object-contain object-center ${imgBg.isBlack ? '' : 'mix-blend-multiply'} group-hover/img:scale-105 transition-transform duration-300 animate-in fade-in`} 
             onError={(e) => {
               e.currentTarget.onerror = null;
               e.currentTarget.src = `https://placehold.co/600x600/121216/d4af37?text=${encodeURIComponent(product.name)}`;
@@ -376,7 +376,7 @@ function ProductCardItem({
       </div>
 
       {/* 2. Colonne DROITE : Caractéristiques & Infos Style Amazon à côté de l'image */}
-      <div className="flex-1 min-w-0 flex flex-col justify-start text-left py-0.5 sm:py-1 px-0.5 sm:px-1 overflow-hidden">
+      <div className="flex-1 min-w-0 flex flex-col justify-center text-left py-3.5 pl-3.5 pr-3 sm:py-5 sm:px-5 overflow-hidden">
         {/* Titre Produit - Style Amazon */}
         <h3 className="text-sm sm:text-base font-bold text-zinc-900 line-clamp-2 group-hover:text-gold transition-colors leading-snug tracking-tight text-left">
           {product.name}
@@ -425,7 +425,7 @@ function ProductCardItem({
 
         {/* Pastilles de couleurs interactives style Amazon */}
         {product.colors && product.colors.length > 0 && !isAndroidPhone && (
-          <div className="mt-2 pt-1.5 border-t border-[#E8E4DC] w-full text-left">
+          <div className="mt-2.5 w-full text-left">
             <div className="text-[10px] sm:text-[11px] text-zinc-600 mb-1">
               Couleur : <strong className="text-zinc-900 font-semibold">{activeColor}</strong>
             </div>
@@ -1233,22 +1233,20 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Badges de Réassurance Prestige (Point 4) */}
-        <div className="w-full max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 my-4 z-20 px-1 sm:px-0">
-          <div className="p-3 sm:p-4 rounded-2xl bg-white border border-[#E8E4DC] hover:border-gold/40 hover:bg-gold/[0.03] shadow-sm transition-all duration-300 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-2 sm:gap-3 group">
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform text-gold">
-              <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6 text-gold" aria-hidden="true" />
-            </div>
+        {/* Bandeau de Réassurance Épuré (Sans boîtes imbriquées) */}
+        <div className="-mx-3 w-[calc(100%+1.5rem)] sm:mx-0 sm:w-full max-w-6xl bg-white border-y sm:border border-[#E8E4DC] grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-[#E8E4DC]/80 my-4 z-20">
+          <div className="p-3.5 sm:p-4 hover:bg-[#FAF9F6] transition-colors flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-2 sm:gap-3 group">
+            <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6 text-gold flex-shrink-0 mt-0.5" aria-hidden="true" />
             <div>
               <h4 className="text-xs sm:text-sm font-bold text-zinc-900 group-hover:text-gold transition-colors">100% Authentique</h4>
               <p className="text-[10px] sm:text-xs text-zinc-600 mt-0.5 leading-snug">Produits certifiés d&apos;origine sous garantie.</p>
             </div>
           </div>
 
-          <div className="p-3 sm:p-4 rounded-2xl bg-white border border-[#E8E4DC] hover:border-gold/40 hover:bg-gold/[0.03] shadow-sm transition-all duration-300 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-2 sm:gap-3 group">
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#F5F3EE] border border-[#E8E4DC] flex items-center justify-center gap-1 p-1 flex-shrink-0 group-hover:scale-110 transition-transform shadow-inner">
-              <img src="/orange-money.png" alt="Orange Money" className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded object-contain" />
-              <img src="/wave.png" alt="Wave" className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full object-cover" />
+          <div className="p-3.5 sm:p-4 hover:bg-[#FAF9F6] transition-colors flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-2 sm:gap-3 group">
+            <div className="flex items-center gap-1 flex-shrink-0 mt-0.5">
+              <img src="/orange-money.png" alt="Orange Money" className="w-4 h-4 sm:w-5 sm:h-5 rounded object-contain" />
+              <img src="/wave.png" alt="Wave" className="w-4 h-4 sm:w-5 sm:h-5 rounded-full object-cover" />
             </div>
             <div>
               <h4 className="text-xs sm:text-sm font-bold text-zinc-900 group-hover:text-gold transition-colors">Orange Money & Wave</h4>
@@ -1256,20 +1254,16 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="p-3 sm:p-4 rounded-2xl bg-white border border-[#E8E4DC] hover:border-gold/40 hover:bg-gold/[0.03] shadow-sm transition-all duration-300 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-2 sm:gap-3 group">
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform text-gold">
-              <Truck className="w-5 h-5 sm:w-6 sm:h-6 text-gold" aria-hidden="true" />
-            </div>
+          <div className="p-3.5 sm:p-4 hover:bg-[#FAF9F6] transition-colors flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-2 sm:gap-3 group">
+            <Truck className="w-5 h-5 sm:w-6 sm:h-6 text-gold flex-shrink-0 mt-0.5" aria-hidden="true" />
             <div>
               <h4 className="text-xs sm:text-sm font-bold text-zinc-900 group-hover:text-gold transition-colors">Livraison Express</h4>
               <p className="text-[10px] sm:text-xs text-zinc-600 mt-0.5 leading-snug">Expédition rapide et sécurisée à votre porte.</p>
             </div>
           </div>
 
-          <div className="p-3 sm:p-4 rounded-2xl bg-white border border-[#E8E4DC] hover:border-gold/40 hover:bg-gold/[0.03] shadow-sm transition-all duration-300 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-2 sm:gap-3 group">
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform text-gold">
-              <Crown className="w-5 h-5 sm:w-6 sm:h-6 text-gold" aria-hidden="true" />
-            </div>
+          <div className="p-3.5 sm:p-4 hover:bg-[#FAF9F6] transition-colors flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-2 sm:gap-3 group">
+            <Crown className="w-5 h-5 sm:w-6 sm:h-6 text-gold flex-shrink-0 mt-0.5" aria-hidden="true" />
             <div>
               <h4 className="text-xs sm:text-sm font-bold text-zinc-900 group-hover:text-gold transition-colors">Service VIP 7j/7</h4>
               <p className="text-[10px] sm:text-xs text-zinc-600 mt-0.5 leading-snug">Assistance et conseils personnalisés sur WhatsApp.</p>
@@ -1388,28 +1382,23 @@ export default function Home() {
           
           {/* Bandeau d'état de recherche active */}
           {searchQuery.trim() && (
-            <div className="w-full max-w-4xl mx-auto mb-8 p-4 sm:p-5 rounded-2xl bg-white border border-[#E8E4DC] flex flex-wrap items-center justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300 shadow-sm">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold flex-shrink-0">
-                  <Search className="w-5 h-5 text-gold" aria-hidden="true" />
-                </div>
-                <div>
-                  <div className="text-xs uppercase tracking-wider text-zinc-600 font-semibold">Résultats de votre recherche</div>
-                  <div className="text-base sm:text-lg font-bold text-zinc-900 mt-0.5">
-                    &quot;<span className="text-gold">{searchQuery}</span>&quot;
-                    <span className="text-xs font-normal text-zinc-600 ml-2">
-                      ({filteredProducts.length} produit{filteredProducts.length > 1 ? 's' : ''} trouvé{filteredProducts.length > 1 ? 's' : ''})
-                    </span>
-                  </div>
+            <div className="-mx-3 w-[calc(100%+1.5rem)] sm:mx-0 sm:w-full mb-4 px-4 py-3 bg-white border-y sm:border border-[#E8E4DC] flex flex-wrap items-center justify-between gap-3 animate-in fade-in duration-300">
+              <div className="flex items-center gap-2.5">
+                <Search className="w-4 h-4 text-gold flex-shrink-0" aria-hidden="true" />
+                <div className="text-sm sm:text-base font-bold text-zinc-900">
+                  &quot;<span className="text-gold">{searchQuery}</span>&quot;
+                  <span className="text-xs font-normal text-zinc-600 ml-2">
+                    ({filteredProducts.length} résultat{filteredProducts.length > 1 ? 's' : ''})
+                  </span>
                 </div>
               </div>
 
               <button
                 onClick={() => setSearchQuery('')}
-                className="px-4 py-2 rounded-xl bg-white hover:bg-gold/20 hover:text-gold text-xs font-bold text-zinc-900 border border-[#E8E4DC] transition-all flex items-center gap-2 cursor-pointer shadow-sm"
+                className="px-3 py-1.5 rounded-full bg-[#F5F3EE] hover:bg-gold/20 hover:text-gold text-xs font-semibold text-zinc-800 transition-colors flex items-center gap-1.5 cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Effacer la recherche</span>
+                <span>Effacer</span>
               </button>
             </div>
           )}
@@ -1440,7 +1429,7 @@ export default function Home() {
               )}
             </div>
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-5 text-left w-full max-w-full min-w-0">
+            <div className="-mx-3 w-[calc(100%+1.5rem)] sm:mx-0 sm:w-full bg-white border-y sm:border border-[#E8E4DC] divide-y divide-[#E8E4DC] lg:grid lg:grid-cols-2 lg:divide-y-0 text-left min-w-0 [&>*]:lg:border-b [&>*]:lg:border-[#E8E4DC] [&>*:nth-child(odd)]:lg:border-r">
               {filteredProducts.map((product) => (
                 <ProductCardItem
                   key={product.id}
