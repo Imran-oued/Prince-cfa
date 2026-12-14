@@ -838,10 +838,20 @@ export default function Home() {
     );
   }, [localProducts]);
 
+  const iphone18ProMaxProduct = useMemo(() => {
+    return (
+      localProducts.find(p => String(p.id) === 'pcfa-18promax' || String(p.name || '').toLowerCase().includes('18 pro max')) ||
+      (defaultProducts as Product[]).find(p => String(p.id) === 'pcfa-18promax') ||
+      null
+    );
+  }, [localProducts]);
+
+  const HERO_SLIDES_COUNT = 3;
+
   useEffect(() => {
     if (isHeroPaused || isProductDrawerOpen || isCartOpen) return;
     const timer = setInterval(() => {
-      setHeroSlide(prev => (prev + 1) % 2);
+      setHeroSlide(prev => (prev + 1) % HERO_SLIDES_COUNT);
     }, 5500);
     return () => clearInterval(timer);
   }, [isHeroPaused, isProductDrawerOpen, isCartOpen]);
@@ -854,7 +864,7 @@ export default function Home() {
   const handleHeroTouchEnd = (e: React.TouchEvent) => {
     const diffX = e.changedTouches[0].clientX - heroTouchStartX.current;
     if (Math.abs(diffX) > 40) {
-      setHeroSlide(prev => (diffX < 0 ? (prev + 1) % 2 : (prev - 1 + 2) % 2));
+      setHeroSlide(prev => (diffX < 0 ? (prev + 1) % HERO_SLIDES_COUNT : (prev - 1 + HERO_SLIDES_COUNT) % HERO_SLIDES_COUNT));
     }
     setIsHeroPaused(false);
   };
@@ -1100,13 +1110,81 @@ export default function Home() {
                   </div>
                 </div>
               </div>
+
+              {/* Slide 3 : Mise en avant éditoriale iPhone 18 Pro Max (affichage distinct du catalogue) */}
+              <div className="w-full flex-shrink-0 flex items-center justify-center px-1 sm:px-10 py-2">
+                <div className="w-full max-w-4xl rounded-3xl bg-gradient-to-br from-zinc-950 via-zinc-900 to-stone-900 border border-gold/30 shadow-md p-5 sm:p-8 flex flex-col sm:flex-row-reverse items-center justify-between gap-5 sm:gap-8 text-white relative overflow-hidden">
+                  <div className="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-gold/10 blur-3xl pointer-events-none" />
+
+                  {/* Visuel éditorial lifestyle (différent du détouré catalogue) */}
+                  <button
+                    type="button"
+                    onClick={() => iphone18ProMaxProduct && handleOpenProduct(iphone18ProMaxProduct)}
+                    className="relative w-full sm:w-72 h-44 sm:h-60 flex-shrink-0 rounded-2xl overflow-hidden border border-white/15 shadow-lg group cursor-pointer"
+                    aria-label="Voir l'iPhone 18 Pro Max"
+                  >
+                    <img
+                      src="/products/apple/iphone-18-promax-1.jpg"
+                      alt="iPhone 18 Pro Max Édition Titane Bordeaux"
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <span className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-gold/40 text-gold text-[10px] font-bold uppercase tracking-wider">
+                      Titane Bordeaux
+                    </span>
+                  </button>
+
+                  {/* Infos & Mention */}
+                  <div className="flex flex-col items-center sm:items-start text-center sm:text-left space-y-3 max-w-lg z-10">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-[11px] font-extrabold uppercase tracking-widest">
+                      <Crown className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
+                      <span>Flagship Apple • Puce A20 Pro</span>
+                    </span>
+
+                    <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+                      iPhone 18 <span className="text-transparent bg-clip-text bg-gradient-to-br from-gold to-yellow-400">Pro Max</span>
+                    </h2>
+
+                    <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                      Écran immersif 6,9&quot; 120Hz 3 000 nits, ouverture variable mécanique 48 MP et batterie record 5 567 mAh.
+                    </p>
+
+                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-gold/15 border border-gold/40 text-sm sm:text-base font-extrabold text-amber-300">
+                      <span>Obtenir votre 18 Pro Max à partir de 1 200 000 FCFA</span>
+                    </div>
+
+                    <div className="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-3">
+                      <button
+                        type="button"
+                        onClick={() => iphone18ProMaxProduct && handleOpenProduct(iphone18ProMaxProduct)}
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-gold via-yellow-500 to-yellow-600 text-black font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-md hover:brightness-105 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer group"
+                      >
+                        <span>Voir l&apos;iPhone 18 Pro Max</span>
+                        <ArrowRight className="w-4 h-4 text-black group-hover:translate-x-1 transition-transform" />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedCategory('phones');
+                          setSelectedBrand('Iphones');
+                          const target = document.getElementById('produits');
+                          if (target) target.scrollIntoView({ behavior: 'smooth' });
+                        }}
+                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 cursor-pointer"
+                      >
+                        <span>Tous les iPhones</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
           {/* Flèches latérales desktop */}
           <button
             type="button"
-            onClick={() => setHeroSlide(prev => (prev - 1 + 2) % 2)}
+            onClick={() => setHeroSlide(prev => (prev - 1 + HERO_SLIDES_COUNT) % HERO_SLIDES_COUNT)}
             aria-label="Slide précédent"
             className="hidden sm:flex absolute left-1 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white hover:bg-gold/10 text-zinc-900 hover:text-gold border border-[#E8E4DC] shadow-sm items-center justify-center transition-all cursor-pointer z-20"
           >
@@ -1114,7 +1192,7 @@ export default function Home() {
           </button>
           <button
             type="button"
-            onClick={() => setHeroSlide(prev => (prev + 1) % 2)}
+            onClick={() => setHeroSlide(prev => (prev + 1) % HERO_SLIDES_COUNT)}
             aria-label="Slide suivant"
             className="hidden sm:flex absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white hover:bg-gold/10 text-zinc-900 hover:text-gold border border-[#E8E4DC] shadow-sm items-center justify-center transition-all cursor-pointer z-20"
           >
@@ -1137,6 +1215,14 @@ export default function Home() {
               aria-label="Afficher iPhone 18 Duo"
               className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                 heroSlide === 1 ? 'w-7 bg-gold shadow-sm' : 'w-2 bg-zinc-300 hover:bg-zinc-400'
+              }`}
+            />
+            <button
+              type="button"
+              onClick={() => setHeroSlide(2)}
+              aria-label="Afficher iPhone 18 Pro Max"
+              className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                heroSlide === 2 ? 'w-7 bg-gold shadow-sm' : 'w-2 bg-zinc-300 hover:bg-zinc-400'
               }`}
             />
           </div>
