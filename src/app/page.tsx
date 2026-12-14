@@ -467,6 +467,9 @@ export default function Home() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null); // Produit actif pour le drawer
   const [isProductDrawerOpen, setIsProductDrawerOpen] = useState(false); // État d'ouverture du slide-over
+  const [heroSlide, setHeroSlide] = useState(0);
+  const [isHeroPaused, setIsHeroPaused] = useState(false);
+  const heroTouchStartX = useRef(0);
   
   const [localProducts, setLocalProducts] = useState<Product[]>(() => {
     return (defaultProducts as Product[]).filter(
@@ -827,6 +830,35 @@ export default function Home() {
     return filtered;
   }, [searchQuery, selectedCategory, selectedBrand, localProducts]);
 
+  const iphone18DuoProduct = useMemo(() => {
+    return (
+      localProducts.find(p => String(p.id) === 'pcfa-18duo' || String(p.name || '').toLowerCase().includes('18 duo')) ||
+      (defaultProducts as Product[]).find(p => String(p.id) === 'pcfa-18duo') ||
+      null
+    );
+  }, [localProducts]);
+
+  useEffect(() => {
+    if (isHeroPaused || isProductDrawerOpen || isCartOpen) return;
+    const timer = setInterval(() => {
+      setHeroSlide(prev => (prev + 1) % 2);
+    }, 5500);
+    return () => clearInterval(timer);
+  }, [isHeroPaused, isProductDrawerOpen, isCartOpen]);
+
+  const handleHeroTouchStart = (e: React.TouchEvent) => {
+    heroTouchStartX.current = e.touches[0].clientX;
+    setIsHeroPaused(true);
+  };
+
+  const handleHeroTouchEnd = (e: React.TouchEvent) => {
+    const diffX = e.changedTouches[0].clientX - heroTouchStartX.current;
+    if (Math.abs(diffX) > 40) {
+      setHeroSlide(prev => (diffX < 0 ? (prev + 1) % 2 : (prev - 1 + 2) % 2));
+    }
+    setIsHeroPaused(false);
+  };
+
   const handleOpenProduct = (product: Product) => {
     setSelectedProduct(product);
     setIsProductDrawerOpen(true);
@@ -944,52 +976,169 @@ export default function Home() {
 
       <main className="z-10 flex flex-col items-center w-full mt-28 sm:mt-32 px-3 sm:px-8 max-w-7xl pb-24 sm:pb-0 box-border">
         
-        {/* Section Hero Percutante */}
-        <div className="space-y-6 py-12 sm:py-16 text-center animate-in slide-in-from-bottom-8 duration-1000 fade-in max-w-4xl mx-auto">
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-zinc-900 drop-shadow-sm">
-            MALL DES <span className="text-transparent bg-clip-text bg-gradient-to-br from-gold to-yellow-600">IPHONES</span>
-          </h1>
-          
-          <div className="space-y-3">
-            <p className="text-xl sm:text-2xl lg:text-3xl font-semibold text-zinc-900 tracking-wide">
-              Bienvenue dans l&apos;univers de la technologie.
-            </p>
-            <p className="text-sm sm:text-base lg:text-lg text-zinc-600 max-w-2xl mx-auto font-normal leading-relaxed">
-              Smartphones, ordinateurs et accessoires technologiques : trouvez ce qu&apos;il vous faut au meilleur prix.
-            </p>
+        {/* Section Hero Carrousel : Mall des iPhones & Nouveauté iPhone 18 Duo */}
+        <div
+          className="relative w-full max-w-5xl mx-auto py-8 sm:py-12 animate-in slide-in-from-bottom-8 duration-1000 fade-in"
+          onMouseEnter={() => setIsHeroPaused(true)}
+          onMouseLeave={() => setIsHeroPaused(false)}
+          onTouchStart={handleHeroTouchStart}
+          onTouchEnd={handleHeroTouchEnd}
+        >
+          <div className="overflow-hidden rounded-3xl">
+            <div
+              className="flex transition-transform duration-700 ease-in-out"
+              style={{ transform: `translateX(-${heroSlide * 100}%)` }}
+            >
+              {/* Slide 1 : Cadran principal MALL DES IPHONES */}
+              <div className="w-full flex-shrink-0 flex flex-col items-center justify-center text-center space-y-6 py-4 sm:py-6 px-2 sm:px-10">
+                <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-zinc-900 drop-shadow-sm">
+                  MALL DES <span className="text-transparent bg-clip-text bg-gradient-to-br from-gold to-yellow-600">IPHONES</span>
+                </h1>
+                
+                <div className="space-y-3">
+                  <p className="text-xl sm:text-2xl lg:text-3xl font-semibold text-zinc-900 tracking-wide">
+                    Bienvenue dans l&apos;univers de la technologie.
+                  </p>
+                  <p className="text-sm sm:text-base lg:text-lg text-zinc-600 max-w-2xl mx-auto font-normal leading-relaxed">
+                    Smartphones, ordinateurs et accessoires technologiques : trouvez ce qu&apos;il vous faut au meilleur prix.
+                  </p>
+                </div>
+
+                {/* Boutons d'action : Découvrir nos produits & Contactez-nous */}
+                <div className="pt-2 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
+                  <a
+                    href="#produits"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      const target = document.getElementById('produits');
+                      if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                      }
+                    }}
+                    className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-gold via-yellow-500 to-yellow-600 text-black font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-md hover:brightness-105 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer group"
+                  >
+                    <span>Découvrir nos produits</span>
+                    <ArrowDown className="w-4 h-4 text-black group-hover:translate-y-1 transition-transform" />
+                  </a>
+
+                  <a
+                    href="#contact"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      const target = document.getElementById('contact');
+                      if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                      }
+                    }}
+                    className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-white hover:bg-gold/10 text-zinc-900 hover:text-gold border border-[#E8E4DC] hover:border-gold/50 font-bold text-xs sm:text-sm tracking-wider uppercase backdrop-blur-md hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer group shadow-sm"
+                  >
+                    <Phone className="w-4 h-4 text-gold group-hover:rotate-12 transition-transform" aria-hidden="true" />
+                    <span>Contactez-nous</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Slide 2 : Mise en avant exclusive iPhone 18 Duo */}
+              <div className="w-full flex-shrink-0 flex items-center justify-center px-1 sm:px-10 py-2">
+                <div className="w-full max-w-4xl rounded-3xl bg-white border border-[#E8E4DC] shadow-sm p-5 sm:p-8 flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-10">
+                  {/* Visuel Studio iPhone 18 Duo */}
+                  <button
+                    type="button"
+                    onClick={() => iphone18DuoProduct && handleOpenProduct(iphone18DuoProduct)}
+                    className="relative w-40 h-48 sm:w-56 sm:h-64 flex-shrink-0 rounded-2xl bg-white border border-[#E8E4DC] p-2 flex items-center justify-center overflow-hidden shadow-sm group cursor-pointer"
+                    aria-label="Voir l'iPhone 18 Duo"
+                  >
+                    <img
+                      src={iphone18DuoProduct?.image || "/products/apple/iphone-18-duo-nightsky-v2.jpg"}
+                      alt="iPhone 18 Duo"
+                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </button>
+
+                  {/* Infos & CTA */}
+                  <div className="flex flex-col items-center sm:items-start text-center sm:text-left space-y-3 max-w-lg">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/10 border border-gold/30 text-gold text-[11px] font-extrabold uppercase tracking-widest">
+                      <Sparkles className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
+                      <span>Nouveauté Exclusive • 1er iPhone Pliable</span>
+                    </span>
+
+                    <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-900">
+                      iPhone 18 <span className="text-transparent bg-clip-text bg-gradient-to-br from-gold to-yellow-600">Duo</span>
+                    </h2>
+
+                    <p className="text-xs sm:text-base text-zinc-600 leading-relaxed">
+                      Écran pliable 7,6&quot; Super Retina XDR sans pli, écran externe 5,4&quot;, puce Apple A20 Pro et châssis Titane Grade 5.
+                    </p>
+
+                    <div className="text-xl sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-gold via-amber-600 to-yellow-600">
+                      {formatPrice(iphone18DuoProduct?.price || 2500000)} FCFA
+                    </div>
+
+                    <div className="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-3">
+                      <button
+                        type="button"
+                        onClick={() => iphone18DuoProduct && handleOpenProduct(iphone18DuoProduct)}
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-gold via-yellow-500 to-yellow-600 text-black font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-md hover:brightness-105 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer group"
+                      >
+                        <span>Voir l&apos;iPhone 18 Duo</span>
+                        <ArrowRight className="w-4 h-4 text-black group-hover:translate-x-1 transition-transform" />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedCategory('phones');
+                          setSelectedBrand('Iphones');
+                          const target = document.getElementById('produits');
+                          if (target) target.scrollIntoView({ behavior: 'smooth' });
+                        }}
+                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white hover:bg-gold/10 text-zinc-900 hover:text-gold border border-[#E8E4DC] hover:border-gold/50 font-bold text-xs sm:text-sm tracking-wider uppercase shadow-sm transition-all duration-300 cursor-pointer"
+                      >
+                        <span>Tous les iPhones</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* Boutons d'action : Découvrir nos produits & Contactez-nous */}
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
-            <a
-              href="#produits"
-              onClick={(e) => {
-                e.preventDefault();
-                const target = document.getElementById('produits');
-                if (target) {
-                  target.scrollIntoView({ behavior: 'smooth' });
-                }
-              }}
-              className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-gold via-yellow-500 to-yellow-600 text-black font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-md hover:brightness-105 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer group"
-            >
-              <span>Découvrir nos produits</span>
-              <ArrowDown className="w-4 h-4 text-black group-hover:translate-y-1 transition-transform" />
-            </a>
+          {/* Flèches latérales desktop */}
+          <button
+            type="button"
+            onClick={() => setHeroSlide(prev => (prev - 1 + 2) % 2)}
+            aria-label="Slide précédent"
+            className="hidden sm:flex absolute left-1 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white hover:bg-gold/10 text-zinc-900 hover:text-gold border border-[#E8E4DC] shadow-sm items-center justify-center transition-all cursor-pointer z-20"
+          >
+            <ArrowLeft className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setHeroSlide(prev => (prev + 1) % 2)}
+            aria-label="Slide suivant"
+            className="hidden sm:flex absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white hover:bg-gold/10 text-zinc-900 hover:text-gold border border-[#E8E4DC] shadow-sm items-center justify-center transition-all cursor-pointer z-20"
+          >
+            <ArrowRight className="w-4 h-4" />
+          </button>
 
-            <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                const target = document.getElementById('contact');
-                if (target) {
-                  target.scrollIntoView({ behavior: 'smooth' });
-                }
-              }}
-              className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-white hover:bg-gold/10 text-zinc-900 hover:text-gold border border-[#E8E4DC] hover:border-gold/50 font-bold text-xs sm:text-sm tracking-wider uppercase backdrop-blur-md hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer group shadow-sm"
-            >
-              <Phone className="w-4 h-4 text-gold group-hover:rotate-12 transition-transform" aria-hidden="true" />
-              <span>Contactez-nous</span>
-            </a>
+          {/* Indicateurs de pagination cliquables */}
+          <div className="flex items-center justify-center gap-2 mt-4">
+            <button
+              type="button"
+              onClick={() => setHeroSlide(0)}
+              aria-label="Afficher Mall des iPhones"
+              className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                heroSlide === 0 ? 'w-7 bg-gold shadow-sm' : 'w-2 bg-zinc-300 hover:bg-zinc-400'
+              }`}
+            />
+            <button
+              type="button"
+              onClick={() => setHeroSlide(1)}
+              aria-label="Afficher iPhone 18 Duo"
+              className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                heroSlide === 1 ? 'w-7 bg-gold shadow-sm' : 'w-2 bg-zinc-300 hover:bg-zinc-400'
+              }`}
+            />
           </div>
         </div>
 
