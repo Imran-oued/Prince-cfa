@@ -1000,11 +1000,11 @@ export default function ProductDrawer({
         {/* Corps défilable (Scrollable Content) */}
         <div className="flex-1 overflow-y-auto px-6 py-6 space-y-6 custom-scrollbar">
           
-          {/* Galerie Photo Style Apple / Minimaliste avec Swipe Tactile au doigt */}
-          <div className="space-y-3">
-            {/* Boîte photo épurée avec glissement tactile au doigt */}
+          {/* Galerie Photo Plein Cadre Style Amazon (Sans rectangle ni bordure) */}
+          <div className="-mx-6 -mt-6 border-b border-[#E8E4DC] bg-[#F7F6F3]">
+            {/* Zone photo bord à bord avec glissement tactile au doigt */}
             <div 
-              className={`relative w-full h-80 sm:h-96 md:h-[420px] rounded-3xl ${currentImgBg.containerClass} ${currentImgBg.isBlack ? '' : 'border border-[#E8E4DC]'} overflow-hidden shadow-sm select-none touch-pan-y flex items-center justify-center cursor-grab active:cursor-grabbing`}
+              className={`relative w-full h-80 sm:h-96 md:h-[420px] ${currentImgBg.isBlack ? 'bg-black' : 'bg-[#F7F6F3]'} overflow-hidden select-none touch-pan-y flex items-center justify-center cursor-grab active:cursor-grabbing`}
               onTouchStart={handleTouchStart}
               onTouchMove={handleTouchMove}
               onTouchEnd={handleTouchEnd}
@@ -1023,13 +1023,13 @@ export default function ProductDrawer({
                   return (
                     <div 
                       key={idx} 
-                      className={`w-full h-full min-w-full flex-shrink-0 p-3 sm:p-6 flex items-center justify-center ${slideBg.isBlack ? 'bg-black' : 'bg-white'}`}
+                      className={`w-full h-full min-w-full flex-shrink-0 p-4 sm:p-8 flex items-center justify-center ${slideBg.isBlack ? 'bg-black' : 'bg-[#F7F6F3]'}`}
                     >
                       {imgSrc?.length > 4 ? (
                         <img 
                           src={imgSrc} 
                           alt={`${currentProduct.name} - Photo ${idx + 1}`} 
-                          className={`w-full h-full object-contain pointer-events-none drop-shadow-sm transition-all duration-300 ${
+                          className={`w-full h-full object-contain pointer-events-none ${slideBg.isBlack ? '' : 'mix-blend-multiply'} transition-all duration-300 ${
                             isCurrent ? 'scale-100 opacity-100' : 'scale-90 opacity-40'
                           }`}
                           onError={(e) => {
@@ -1052,7 +1052,7 @@ export default function ProductDrawer({
 
             {/* Points indicateurs de pagination avec transition dynamique */}
             {productImages.length > 1 && (
-              <div className="flex items-center justify-center gap-2 pt-1 pb-1">
+              <div className="flex items-center justify-center gap-2 py-2.5 bg-white">
                 {productImages.map((_, dotIdx) => {
                   const isActive = dotIdx === activeImageIndex;
                   return (
@@ -1542,132 +1542,103 @@ export default function ProductDrawer({
           )}
 
           {/* Description du produit */}
-          <div className="space-y-2 pt-2 border-t border-[#E8E4DC]">
-            <h3 className="text-xs font-bold text-zinc-600 uppercase tracking-wider">Description</h3>
+          <div className="space-y-2.5 pt-4 border-t border-[#E8E4DC]">
+            <h3 className="text-base font-bold text-zinc-900 tracking-tight">Description</h3>
             {currentProduct.shortDesc && (
-              <p className="text-xs font-semibold text-zinc-900 bg-amber-500/[0.08] border border-gold/30 rounded-xl p-3 leading-relaxed">
+              <p className="text-xs sm:text-sm font-semibold text-zinc-900 leading-relaxed">
                 {currentProduct.shortDesc}
               </p>
             )}
-            <p className="text-zinc-700 text-sm sm:text-base leading-relaxed border-l-2 border-gold/50 pl-4 py-1 bg-[#F5F3EE]/80 rounded-r-xl">
+            <p className="text-zinc-600 text-sm leading-relaxed">
               {currentProduct.desc}
             </p>
           </div>
 
-          {/* État de l'appareil, Garantie & Contenu du Coffret */}
-          <div className="space-y-2.5 pt-3 border-t border-[#E8E4DC]">
-            <h3 className="text-xs font-bold text-zinc-600 uppercase tracking-wider">État, Garantie & Coffret</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-              <div className="p-3 rounded-xl bg-white border border-[#E8E4DC] shadow-sm flex items-center gap-2.5">
+          {/* État de l'appareil, Garantie & Contenu du Coffret (Style liste épurée Amazon) */}
+          <div className="space-y-3 pt-4 border-t border-[#E8E4DC]">
+            <h3 className="text-base font-bold text-zinc-900 tracking-tight">État, Garantie &amp; Coffret</h3>
+            <div className="divide-y divide-[#E8E4DC]/70 text-xs">
+              <div className="py-2.5 flex items-center gap-3">
                 <svg className="w-5 h-5 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                 </svg>
-                <div>
-                  <div className="text-[10px] text-zinc-600 uppercase font-semibold">État de l&apos;Appareil</div>
-                  <div className="font-bold text-zinc-900">
+                <div className="flex flex-wrap items-baseline gap-x-2">
+                  <span className="text-zinc-500 font-medium">État :</span>
+                  <span className="font-bold text-zinc-900">
                     {currentProduct.condition === 'occasion' ? "Occasion Certifiée A+" : "Neuf sous blister scellé"}
-                  </div>
+                  </span>
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-white border border-[#E8E4DC] shadow-sm flex items-center gap-2.5">
+              <div className="py-2.5 flex items-center gap-3">
                 <svg className="w-5 h-5 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
-                <div>
-                  <div className="text-[10px] text-zinc-600 uppercase font-semibold">Garantie Vendeur</div>
-                  <div className="font-bold text-zinc-900">
+                <div className="flex flex-wrap items-baseline gap-x-2">
+                  <span className="text-zinc-500 font-medium">Garantie :</span>
+                  <span className="font-bold text-zinc-900">
                     {(currentProduct.category === 'phones' || currentProduct.category === 'tablets' || currentProduct.category === 'tablettes' || currentProduct.category === 'computers' || currentProduct.category === 'ordinateurs')
                       ? "Garantie 1 Mois"
                       : (currentProduct.warranty || "Garantie 12 Mois Certifiée")}
-                  </div>
+                  </span>
                 </div>
               </div>
 
-              {/* Conditions de Garantie Officielles Prince CFA pour Téléphones, Tablettes et Ordinateurs */}
-              {(currentProduct.category === 'phones' || currentProduct.category === 'tablets' || currentProduct.category === 'tablettes' || currentProduct.category === 'computers' || currentProduct.category === 'ordinateurs') && (
-                <div className="col-span-1 sm:col-span-2 p-3.5 rounded-2xl bg-amber-500/[0.07] border border-amber-500/35 space-y-2">
-                  <div className="flex items-center justify-between text-amber-900 text-xs font-bold uppercase tracking-wider">
-                    <span className="flex items-center gap-1.5">
-                      <ShieldCheck className="w-4 h-4 text-amber-600" aria-hidden="true" />
-                      <span>Condition de Garantie — Durée : 1 Mois</span>
-                    </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-950 font-black border border-amber-500/30">
-                      Prince CFA
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-zinc-700 font-semibold">
-                    La garantie ne couvre pas les cas suivants :
-                  </p>
-                  <ul className="text-xs text-zinc-900 space-y-1.5 pl-1 font-medium">
-                    <li className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-red-500 flex-shrink-0" />
-                      <span>Problème lié à l&apos;écran</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-red-500 flex-shrink-0" />
-                      <span>Dommage causé par un liquide</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-red-500 flex-shrink-0" />
-                      <span>Appareil qui ne s&apos;allume plus</span>
-                    </li>
-                  </ul>
+              <div className="py-2.5 flex items-start gap-3">
+                <svg className="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                </svg>
+                <div>
+                  <span className="text-zinc-500 font-medium">Coffret : </span>
+                  <span className="font-medium text-zinc-900">
+                    {currentProduct.accessories || "Câble de charge d'origine & documentation inclus"}
+                  </span>
                 </div>
-              )}
-
-              {currentProduct.accessories ? (
-                <div className="col-span-1 sm:col-span-2 p-3 rounded-xl bg-white border border-[#E8E4DC] shadow-sm flex items-start gap-2.5">
-                  <svg className="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-                  </svg>
-                  <div>
-                    <div className="text-[10px] text-zinc-600 uppercase font-semibold">Accessoires Inclus dans le Coffret</div>
-                    <div className="font-medium text-zinc-900 mt-0.5">{currentProduct.accessories}</div>
-                  </div>
-                </div>
-              ) : (
-                <div className="col-span-1 sm:col-span-2 p-3 rounded-xl bg-white border border-[#E8E4DC] shadow-sm flex items-center gap-2.5">
-                  <svg className="w-5 h-5 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-                  </svg>
-                  <div>
-                    <div className="text-[10px] text-zinc-600 uppercase font-semibold">Coffret</div>
-                    <div className="font-medium text-zinc-700">Câble de charge d&apos;origine & documentation inclus</div>
-                  </div>
-                </div>
-              )}
+              </div>
             </div>
+
+            {/* Conditions de Garantie Officielles Prince CFA pour Téléphones, Tablettes et Ordinateurs */}
+            {(currentProduct.category === 'phones' || currentProduct.category === 'tablets' || currentProduct.category === 'tablettes' || currentProduct.category === 'computers' || currentProduct.category === 'ordinateurs') && (
+              <div className="border-l-2 border-amber-500 pl-3.5 py-1 space-y-1.5 text-xs">
+                <div className="flex items-center gap-1.5 text-amber-900 font-bold">
+                  <ShieldCheck className="w-4 h-4 text-amber-600" aria-hidden="true" />
+                  <span>Conditions de Garantie (1 Mois)</span>
+                </div>
+                <p className="text-[11px] text-zinc-600">
+                  Hors : problème lié à l&apos;écran, dommage causé par un liquide, ou appareil qui ne s&apos;allume plus.
+                </p>
+              </div>
+            )}
           </div>
 
-          {/* Avantages & Garanties Boutique VIP */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-[#E8E4DC]">
-            <div className="p-3.5 rounded-xl bg-white border border-[#E8E4DC] shadow-sm flex flex-col gap-1">
-              <div className="flex items-center gap-1.5 text-gold font-bold text-xs">
-                <svg className="w-4 h-4 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-                <span>Expédition 24/48h</span>
+          {/* Avantages & Garanties Boutique VIP (Sans cadres imbriqués) */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-4 border-t border-[#E8E4DC]">
+            <div className="flex items-start gap-2.5">
+              <svg className="w-4 h-4 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              <div>
+                <div className="text-zinc-900 font-bold text-xs">Expédition 24/48h</div>
+                <span className="text-[11px] text-zinc-600">Livraison rapide et sécurisée</span>
               </div>
-              <span className="text-[11px] text-zinc-600">Livraison rapide et sécurisée</span>
             </div>
-            <div className="p-3.5 rounded-xl bg-white border border-[#E8E4DC] shadow-sm flex flex-col gap-1">
-              <div className="flex items-center gap-1.5 text-gold font-bold text-xs">
-                <svg className="w-4 h-4 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
-                <span>Garantie Authentique</span>
+            <div className="flex items-start gap-2.5">
+              <svg className="w-4 h-4 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+              <div>
+                <div className="text-zinc-900 font-bold text-xs">Garantie Authentique</div>
+                <span className="text-[11px] text-zinc-600">100% Produit certifié d&apos;origine</span>
               </div>
-              <span className="text-[11px] text-zinc-600">100% Produit certifié d&apos;origine</span>
             </div>
-            <div className="p-3.5 rounded-xl bg-white border border-[#E8E4DC] shadow-sm flex flex-col gap-1">
-              <div className="flex items-center gap-1.5 text-gold font-bold text-xs">
-                <svg className="w-4 h-4 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                </svg>
-                <span>Service VIP WhatsApp</span>
+            <div className="flex items-start gap-2.5">
+              <svg className="w-4 h-4 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+              <div>
+                <div className="text-zinc-900 font-bold text-xs">Service VIP WhatsApp</div>
+                <span className="text-[11px] text-zinc-600">Assistance directe 7j/7</span>
               </div>
-              <span className="text-[11px] text-zinc-600">Assistance directe 7j/7</span>
             </div>
           </div>
 
