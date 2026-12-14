@@ -101,10 +101,6 @@ export default function ProductDrawer({
   const getInitialCapacity = (p) => {
     if (!p) return '';
     if (p.selectedCapacity) return p.selectedCapacity;
-    if (isAppleProduct(p)) {
-      // Pour les iPhones : aucun pré-choix obligatoire, l'utilisateur doit choisir
-      return '';
-    }
     const supportsStorage = isStorageVariantCategory(p.category) || p.category === 'phones';
     if (!supportsStorage) return '';
 
@@ -129,10 +125,6 @@ export default function ProductDrawer({
     }
     if (p.selectedColor && Array.isArray(p.colors) && p.colors.includes(p.selectedColor)) {
       return p.selectedColor;
-    }
-    if (isAppleProduct(p) && !p.selectedSimType && !p.selectedCapacity) {
-      // Pour les iPhones : masquer/attendre le choix de la SIM et capacité
-      return '';
     }
     return p.colors?.[0] || '';
   };
@@ -458,16 +450,11 @@ export default function ProductDrawer({
     return [];
   }, [currentProduct, isOtherPhone, isIPhone]);
 
-  // Calcul des capacités disponibles selon le format SIM sélectionné
+  // Calcul des capacités disponibles selon le format SIM sélectionné (toutes affichées directement)
   const availableCapacities = useMemo(() => {
     if (!currentProduct) return [];
     const supportsStorage = isStorageVariantCategory(currentProduct.category) || currentProduct.category === 'phones';
     if (!supportsStorage) return [];
-
-    // Pour les iPhones : obliger de choisir d'abord le format de SIM
-    if (isIPhone && !selectedSimType) {
-      return [];
-    }
 
     // Si le produit possède des variantes explicites configurées par SIM
     if (currentProduct.variants && Array.isArray(currentProduct.variants) && currentProduct.variants.length > 0) {
@@ -546,14 +533,9 @@ export default function ProductDrawer({
     return Math.max(0, basePrice + currentSimDelta);
   }, [currentProduct, availableCapacities, selectedCapacity, selectedSimType, currentSimDelta, isOtherPhone]);
 
-  // Couleurs disponibles selon le format SIM et la capacité sélectionnés
+  // Couleurs disponibles selon le format SIM et la capacité sélectionnés (toujours affichées directement)
   const availableColorsForSelection = useMemo(() => {
     if (!currentProduct?.colors || isOtherPhone) return [];
-
-    // Pour les iPhones : les couleurs ne sont visibles QUE si SIM ET Capacité sont choisies
-    if (isIPhone && (!selectedSimType || !selectedCapacity)) {
-      return [];
-    }
 
     if (currentProduct.variants && Array.isArray(currentProduct.variants) && currentProduct.variants.length > 0) {
       const matching = currentProduct.variants.filter(v => 
@@ -566,7 +548,7 @@ export default function ProductDrawer({
       }
     }
     return currentProduct.colors;
-  }, [currentProduct, selectedSimType, selectedCapacity, isIPhone, isOtherPhone]);
+  }, [currentProduct, selectedSimType, selectedCapacity, isOtherPhone]);
 
   // Si la couleur active n'est pas disponible pour cette combinaison, basculer sur la première disponible
   useEffect(() => {
@@ -574,55 +556,27 @@ export default function ProductDrawer({
       if (activeColor !== '') {
         setActiveColor('');
       }
-    } else if (isIPhone) {
-      if (selectedSimType && selectedCapacity && availableColorsForSelection && availableColorsForSelection.length > 0) {
-        const isCurrentActiveValid = availableColorsForSelection.some(
-          c => c.toLowerCase() === (activeColor || '').toLowerCase()
-        );
-        if (!isCurrentActiveValid) {
-          setActiveColor(availableColorsForSelection[0]);
-        }
-      } else if (!selectedSimType || !selectedCapacity) {
-        if (activeColor !== '') {
-          setActiveColor('');
-        }
-      }
-    } else {
-      if (availableColorsForSelection && availableColorsForSelection.length > 0) {
-        const isCurrentActiveValid = availableColorsForSelection.some(
-          c => c.toLowerCase() === (activeColor || '').toLowerCase()
-        );
-        if (!isCurrentActiveValid) {
-          setActiveColor(availableColorsForSelection[0]);
-        }
+    } else if (availableColorsForSelection && availableColorsForSelection.length > 0) {
+      const isCurrentActiveValid = availableColorsForSelection.some(
+        c => c.toLowerCase() === (activeColor || '').toLowerCase()
+      );
+      if (!isCurrentActiveValid) {
+        setActiveColor(availableColorsForSelection[0]);
       }
     }
-  }, [availableColorsForSelection, activeColor, isIPhone, isOtherPhone, selectedSimType, selectedCapacity]);
+  }, [availableColorsForSelection, activeColor, isOtherPhone]);
 
   // Si la capacité sélectionnée n'est pas disponible pour ce type de SIM, basculer sur la première disponible
   useEffect(() => {
-    if (isIPhone) {
-      if (!selectedSimType) {
-        if (selectedCapacity !== '') setSelectedCapacity('');
-      } else if (availableCapacities && availableCapacities.length > 0) {
-        const isCurrentCapValid = selectedCapacity && availableCapacities.some(
-          c => c.capacity.toLowerCase() === selectedCapacity.toLowerCase()
-        );
-        if (!isCurrentCapValid && selectedCapacity !== '') {
-          setSelectedCapacity('');
-        }
-      }
-    } else {
-      if (availableCapacities && availableCapacities.length > 0) {
-        const isCurrentCapValid = availableCapacities.some(
-          c => c.capacity.toLowerCase() === (selectedCapacity || '').toLowerCase()
-        );
-        if (!isCurrentCapValid) {
-          setSelectedCapacity(availableCapacities[0].capacity);
-        }
+    if (availableCapacities && availableCapacities.length > 0) {
+      const isCurrentCapValid = availableCapacities.some(
+        c => c.capacity.toLowerCase() === (selectedCapacity || '').toLowerCase()
+      );
+      if (!isCurrentCapValid) {
+        setSelectedCapacity(availableCapacities[0].capacity);
       }
     }
-  }, [isIPhone, selectedSimType, availableCapacities, selectedCapacity]);
+  }, [availableCapacities, selectedCapacity]);
 
   // Synchronisation automatique du format SIM selon les choix réels configurés dans l'admin
   useEffect(() => {
@@ -631,23 +585,15 @@ export default function ProductDrawer({
       return;
     }
 
-    if (isIPhone && availableSimTypes.length > 0) {
-      // Cas 1 : Exactement 1 format SIM configuré (ex: 1 e-sim+1 sim physique uniquement)
-      if (availableSimTypes.length === 1) {
-        if (selectedSimType !== availableSimTypes[0].label) {
-          setSelectedSimType(availableSimTypes[0].label);
-        }
-      } else if (selectedSimType) {
-        // Cas 2 : Plusieurs formats, vérifier si le format actuellement actif existe toujours
-        const isValid = availableSimTypes.some(
-          sim => isSimTypeMatch(sim.label, selectedSimType) || isSimTypeMatch(sim.id, selectedSimType)
-        );
-        if (!isValid) {
-          setSelectedSimType('');
-        }
+    if (availableSimTypes.length > 0) {
+      const isValid = selectedSimType && availableSimTypes.some(
+        sim => isSimTypeMatch(sim.label, selectedSimType) || isSimTypeMatch(sim.id, selectedSimType)
+      );
+      if (!isValid) {
+        setSelectedSimType(availableSimTypes[0].label);
       }
     }
-  }, [isIPhone, isOtherPhone, availableSimTypes, selectedSimType]);
+  }, [isOtherPhone, availableSimTypes, selectedSimType]);
 
   const drawerRef = useRef(null);
   const backdropRef = useRef(null);
@@ -1192,305 +1138,119 @@ export default function ProductDrawer({
 
 
 
-          {/* CAS IPHONE : FLUX STRICT (1. FORMAT SIM → 2. CAPACITÉ → 3. COULEURS DISPONIBLES) */}
-          {isIPhone ? (
-            <div className="space-y-4 pt-3 border-t border-[#E8E4DC]">
-              {/* 1. Sélecteur Format de SIM */}
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <label 
-                    htmlFor="user-sim-type-select" 
-                    className="text-xs text-zinc-600 uppercase tracking-wider font-bold"
-                  >
-                    1. Format SIM {selectedSimType ? <span className="text-zinc-900 font-extrabold normal-case text-sm ml-1">: {selectedSimType}</span> : <span className="text-amber-600 text-[11px] font-semibold normal-case ml-1">(Étape 1 : Requis)</span>}
-                  </label>
-                  <span className="text-[11px] text-zinc-600 font-medium">
-                    {availableSimTypes.length} {availableSimTypes.length > 1 ? 'formats' : 'format'}
-                  </span>
+          {/* SÉLECTEURS D'OPTIONS DIRECTS & ÉPURÉS (SANS CARRÉS NI RECTANGLES — STYLE AMAZON) */}
+          <div className="space-y-5 pt-4 border-t border-[#E8E4DC]">
+            {/* 1. Format SIM (toutes les options visibles directement en pastilles) */}
+            {!isOtherPhone && availableSimTypes.length > 0 && (
+              <div id="user-sim-type-select" className="space-y-2">
+                <div className="text-xs text-zinc-500 font-medium">
+                  Format SIM : <strong className="text-zinc-900 font-bold ml-1">{selectedSimType || availableSimTypes[0]?.label}</strong>
                 </div>
-
-                <div className="relative">
-                  <select
-                    id="user-sim-type-select"
-                    value={selectedSimType}
-                    onChange={(e) => setSelectedSimType(e.target.value)}
-                    className="w-full bg-white hover:bg-zinc-50 border-2 border-[#E8E4DC] focus:border-gold rounded-2xl px-4 py-3 text-sm font-bold text-zinc-900 outline-none transition-all cursor-pointer appearance-none pr-10 shadow-sm"
-                  >
-                    {availableSimTypes.length > 1 && (
-                      <option value="">— Veuillez choisir le format de SIM —</option>
-                    )}
-                    {availableSimTypes.map((sim) => {
-                      const priceNote = sim.delta > 0 
-                        ? ` (+${formatPrice(sim.delta)} FCFA)` 
-                        : sim.delta < 0 
-                        ? ` (${formatPrice(sim.delta)} FCFA)` 
-                        : '';
-                      return (
-                        <option key={sim.id || sim.label} value={sim.label}>
-                          {sim.label}{priceNote}
-                        </option>
-                      );
-                    })}
-                  </select>
-                  <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-zinc-600">
-                    <ChevronDown className="w-4 h-4" aria-hidden="true" />
-                  </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  {availableSimTypes.map((sim) => {
+                    const isSelected = isSimTypeMatch(selectedSimType, sim.label);
+                    const priceNote = sim.delta > 0
+                      ? ` (+${formatPrice(sim.delta)} FCFA)`
+                      : sim.delta < 0
+                      ? ` (${formatPrice(sim.delta)} FCFA)`
+                      : '';
+                    return (
+                      <button
+                        key={sim.id || sim.label}
+                        type="button"
+                        onClick={() => setSelectedSimType(sim.label)}
+                        className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer active:scale-95 ${
+                          isSelected
+                            ? 'bg-zinc-900 text-white shadow-sm'
+                            : 'bg-[#F5F3EE] text-zinc-700 hover:bg-[#EBE8E1]'
+                        }`}
+                      >
+                        {sim.label}{priceNote}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
+            )}
 
-              {/* 2. Sélecteur de Capacité (Déverrouillé après le choix de la SIM) */}
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <label 
-                    htmlFor="user-capacity-select" 
-                    className="text-xs text-zinc-600 uppercase tracking-wider font-bold"
-                  >
-                    2. Capacité {selectedCapacity ? <span className="text-zinc-900 font-extrabold normal-case text-sm ml-1">: {selectedCapacity}</span> : <span className="text-amber-600 text-[11px] font-semibold normal-case ml-1">(Étape 2 : Requis)</span>}
-                  </label>
-                  {selectedSimType && (
-                    <span className="text-[11px] text-zinc-600 font-medium">{availableCapacities.length} options</span>
-                  )}
+            {/* 2. Capacité (toutes les capacités + prix visibles directement en pastilles) */}
+            {availableCapacities.length > 0 && (
+              <div id="user-capacity-select" className="space-y-2">
+                <div className="text-xs text-zinc-500 font-medium">
+                  {selectedCapacity && selectedCapacity.includes('RAM') ? 'Configuration :' : 'Capacité :'}{' '}
+                  <strong className="text-zinc-900 font-bold ml-1">{selectedCapacity || availableCapacities[0]?.capacity}</strong>
                 </div>
-
-                <div className="relative">
-                  <select
-                    id="user-capacity-select"
-                    value={selectedCapacity}
-                    disabled={!selectedSimType}
-                    onChange={(e) => setSelectedCapacity(e.target.value)}
-                    className={`w-full border-2 rounded-2xl px-4 py-3 text-sm font-bold outline-none transition-all appearance-none pr-10 shadow-sm ${
-                      !selectedSimType
-                        ? 'bg-zinc-100/70 border-[#E8E4DC] text-zinc-400 cursor-not-allowed'
-                        : 'bg-white hover:bg-zinc-50 border-[#E8E4DC] focus:border-gold text-zinc-900 cursor-pointer'
-                    }`}
-                  >
-                    {!selectedSimType ? (
-                      <option value="">— Veuillez d&apos;abord choisir le format de SIM —</option>
-                    ) : (
-                      <>
-                        <option value="">— Veuillez choisir la capacité —</option>
-                        {availableCapacities.map((item) => {
-                          const itemWithSimPrice = item.price + currentSimDelta;
-                          return (
-                            <option key={item.capacity} value={item.capacity}>
-                              {item.capacity} — {formatPrice(itemWithSimPrice)} FCFA
-                            </option>
-                          );
-                        })}
-                      </>
-                    )}
-                  </select>
-                  <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-zinc-600">
-                    <ChevronDown className="w-4 h-4" aria-hidden="true" />
-                  </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  {availableCapacities.map((item) => {
+                    const isSelected = (selectedCapacity || '').toLowerCase() === item.capacity.toLowerCase();
+                    const itemWithSimPrice = item.price + currentSimDelta;
+                    return (
+                      <button
+                        key={item.capacity}
+                        type="button"
+                        onClick={() => setSelectedCapacity(item.capacity)}
+                        className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer active:scale-95 inline-flex items-center gap-1.5 ${
+                          isSelected
+                            ? 'bg-zinc-900 text-white shadow-sm'
+                            : 'bg-[#F5F3EE] text-zinc-800 hover:bg-[#EBE8E1]'
+                        }`}
+                      >
+                        <span>{item.capacity}</span>
+                        <span className={`text-[11px] font-bold ${isSelected ? 'text-gold' : 'text-zinc-500'}`}>
+                          · {formatPrice(itemWithSimPrice)} FCFA
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
+            )}
 
-              {/* 3. Sélecteur de Couleurs : Visible UNIQUEMENT si SIM ET Capacité sont choisies */}
-              {selectedSimType && selectedCapacity ? (
-                availableColorsForSelection && availableColorsForSelection.length > 0 && (
-                  <div className="space-y-3 pt-3 border-t border-[#E8E4DC]">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs text-zinc-600 uppercase tracking-wider font-semibold">
-                        3. Couleur : <strong className="text-zinc-900 normal-case font-bold text-sm ml-1.5">{activeColor || 'Sélectionnez une couleur'}</strong>
-                      </span>
-                      <span className="text-[11px] text-zinc-600 font-medium">
-                        {availableColorsForSelection.length} {availableColorsForSelection.length > 1 ? 'finitions disponibles' : 'finition disponible'}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-3 overflow-x-auto pb-2 custom-scrollbar">
-                      {availableColorsForSelection.map((color, idx) => {
-                        const isSelected = activeColor === color;
-                        const originalIdx = currentProduct.colors?.indexOf(color) ?? idx;
-                        const variantImg = currentProduct.images?.[originalIdx] || currentProduct.image;
-                        
-                        return (
-                          <button
-                            key={color}
-                            onClick={() => handleColorChange(color, originalIdx)}
-                            className={`relative min-w-[90px] sm:min-w-[100px] p-2 rounded-2xl border-2 transition-all duration-200 flex flex-col items-center text-center group flex-shrink-0 cursor-pointer ${
-                              isSelected 
-                                ? 'border-gold bg-gold/10 shadow-[0_0_20px_rgba(212,175,55,0.25)] scale-[1.03]' 
-                                : 'border-[#E8E4DC] bg-white hover:border-gold/40 hover:bg-zinc-50 shadow-sm'
-                            }`}
-                          >
-                            {isSelected && (
-                              <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-gold text-black flex items-center justify-center shadow-md">
-                                <Check className="w-3 h-3 text-black stroke-[3]" aria-hidden="true" />
-                              </span>
-                            )}
-                            
-                            <div className={`w-16 h-16 sm:w-18 sm:h-18 rounded-xl ${getProductImageBg(currentProduct, variantImg).containerClass} p-1 flex items-center justify-center overflow-hidden mb-2 shadow-inner`}>
-                              {variantImg?.length > 4 ? (
-                                <img 
-                                   src={variantImg} 
-                                  alt={color} 
-                                  className={`w-full h-full object-contain ${getProductImageBg(currentProduct, variantImg).isBlack ? '' : 'mix-blend-multiply'} group-hover:scale-105 transition-transform`}
-                                />
-                              ) : (
-                                <span className="text-2xl">{variantImg}</span>
-                              )}
-                            </div>
-
-                            <span className={`text-[11px] font-bold line-clamp-1 leading-tight ${isSelected ? 'text-gold' : 'text-zinc-700'}`}>
-                              {color}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )
-              ) : (
-                <div className="p-4 rounded-2xl bg-amber-500/[0.06] border border-amber-500/20 text-center space-y-1">
-                  <p className="text-xs font-bold text-zinc-900">
-                    🎨 Finitions et Couleurs disponibles
-                  </p>
-                  <p className="text-[11px] text-zinc-600">
-                    Veuillez choisir le <strong>format de SIM</strong> et la <strong>capacité</strong> ci-dessus pour afficher les couleurs disponibles pour cet iPhone.
-                  </p>
+            {/* 3. Couleurs (toujours visibles directement en vignettes circulaires épurées) */}
+            {availableColorsForSelection && availableColorsForSelection.length > 0 && (
+              <div className="space-y-2.5">
+                <div className="text-xs text-zinc-500 font-medium">
+                  Couleur : <strong className="text-zinc-900 font-bold ml-1">{activeColor || availableColorsForSelection[0]}</strong>
                 </div>
-              )}
-            </div>
-          ) : (
-            /* AUTRES PRODUITS : AFFICHAGE HABITUEL SANS RESTRICTION */
-            <>
-              {/* Sélecteur de Couleurs habituel */}
-              {availableColorsForSelection && availableColorsForSelection.length > 0 && (
-                <div className="space-y-3 pt-3 border-t border-[#E8E4DC]">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs text-zinc-600 uppercase tracking-wider font-semibold">
-                      Couleur : <strong className="text-zinc-900 normal-case font-bold text-sm ml-1.5">{activeColor}</strong>
-                    </span>
-                    <span className="text-[11px] text-zinc-600 font-medium">
-                      {availableColorsForSelection.length} {availableColorsForSelection.length > 1 ? 'finitions disponibles' : 'finition disponible'}
-                    </span>
-                  </div>
+                <div className="flex items-start gap-3.5 overflow-x-auto py-1 px-0.5 custom-scrollbar">
+                  {availableColorsForSelection.map((color, idx) => {
+                    const isSelected = activeColor === color;
+                    const originalIdx = currentProduct.colors?.indexOf(color) ?? idx;
+                    const variantImg = currentProduct.images?.[originalIdx] || currentProduct.image;
+                    const imgBg = getProductImageBg(currentProduct, variantImg);
 
-                  <div className="flex items-center gap-3 overflow-x-auto pb-2 custom-scrollbar">
-                    {availableColorsForSelection.map((color, idx) => {
-                      const isSelected = activeColor === color;
-                      const originalIdx = currentProduct.colors?.indexOf(color) ?? idx;
-                      const variantImg = currentProduct.images?.[originalIdx] || currentProduct.image;
-                      
-                      return (
-                        <button
-                          key={color}
-                          onClick={() => handleColorChange(color, originalIdx)}
-                          className={`relative min-w-[90px] sm:min-w-[100px] p-2 rounded-2xl border-2 transition-all duration-200 flex flex-col items-center text-center group flex-shrink-0 cursor-pointer ${
-                            isSelected 
-                              ? 'border-gold bg-gold/10 shadow-[0_0_20px_rgba(212,175,55,0.25)] scale-[1.03]' 
-                              : 'border-[#E8E4DC] bg-white hover:border-gold/40 hover:bg-zinc-50 shadow-sm'
-                          }`}
-                        >
-                          {isSelected && (
-                            <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-gold text-black flex items-center justify-center shadow-md">
-                              <Check className="w-3 h-3 text-black stroke-[3]" aria-hidden="true" />
-                            </span>
+                    return (
+                      <button
+                        key={color}
+                        type="button"
+                        onClick={() => handleColorChange(color, originalIdx)}
+                        className="flex flex-col items-center gap-1.5 flex-shrink-0 w-16 group cursor-pointer active:scale-95 transition-transform"
+                      >
+                        <div className={`relative w-14 h-14 rounded-full ${imgBg.isBlack ? 'bg-black' : 'bg-[#F7F6F3]'} p-1.5 flex items-center justify-center overflow-hidden transition-all ${
+                          isSelected
+                            ? 'ring-2 ring-gold ring-offset-2 ring-offset-white'
+                            : 'ring-1 ring-[#E8E4DC] group-hover:ring-gold/50'
+                        }`}>
+                          {variantImg?.length > 4 ? (
+                            <img
+                              src={variantImg}
+                              alt={color}
+                              className={`w-full h-full object-contain ${imgBg.isBlack ? '' : 'mix-blend-multiply'}`}
+                            />
+                          ) : (
+                            <span className="text-xl">{variantImg}</span>
                           )}
-                          
-                          <div className={`w-16 h-16 sm:w-18 sm:h-18 rounded-xl ${getProductImageBg(currentProduct, variantImg).containerClass} p-1 flex items-center justify-center overflow-hidden mb-2 shadow-inner`}>
-                            {variantImg?.length > 4 ? (
-                              <img 
-                                src={variantImg} 
-                                alt={color} 
-                                className={`w-full h-full object-contain ${getProductImageBg(currentProduct, variantImg).isBlack ? '' : 'mix-blend-multiply'} group-hover:scale-105 transition-transform`}
-                              />
-                            ) : (
-                              <span className="text-2xl">{variantImg}</span>
-                            )}
-                          </div>
-
-                          <span className={`text-[11px] font-bold line-clamp-1 leading-tight ${isSelected ? 'text-gold' : 'text-zinc-700'}`}>
-                            {color}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
+                        </div>
+                        <span className={`text-[10px] leading-tight text-center line-clamp-2 ${isSelected ? 'font-bold text-zinc-900' : 'font-medium text-zinc-500'}`}>
+                          {color}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
-              )}
-
-              {/* Sélecteur Format de SIM si applicable (exclus pour les Android) */}
-              {!isOtherPhone && availableSimTypes.length > 0 && (
-                <div className="space-y-2 pt-3 border-t border-[#E8E4DC]">
-                  <div className="flex items-center justify-between">
-                    <label 
-                      htmlFor="user-sim-type-select" 
-                      className="text-xs text-zinc-600 uppercase tracking-wider font-bold"
-                    >
-                      Format SIM : <span className="text-zinc-900 font-extrabold normal-case text-sm ml-1">{selectedSimType}</span>
-                    </label>
-                    <span className="text-[11px] text-zinc-600 font-medium">
-                      {availableSimTypes.length} {availableSimTypes.length > 1 ? 'formats' : 'format'}
-                    </span>
-                  </div>
-
-                  <div className="relative">
-                    <select
-                      id="user-sim-type-select"
-                      value={selectedSimType}
-                      onChange={(e) => setSelectedSimType(e.target.value)}
-                      className="w-full bg-white hover:bg-zinc-50 border-2 border-[#E8E4DC] focus:border-gold rounded-2xl px-4 py-3 text-sm font-bold text-zinc-900 outline-none transition-all cursor-pointer appearance-none pr-10 shadow-sm"
-                    >
-                      {availableSimTypes.map((sim) => {
-                        const priceNote = sim.delta > 0 
-                          ? ` (+${formatPrice(sim.delta)} FCFA)` 
-                          : sim.delta < 0 
-                          ? ` (${formatPrice(sim.delta)} FCFA)` 
-                          : '';
-                        return (
-                          <option key={sim.id || sim.label} value={sim.label}>
-                            {sim.label}{priceNote}
-                          </option>
-                        );
-                      })}
-                    </select>
-                    <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-zinc-600">
-                      <ChevronDown className="w-4 h-4" aria-hidden="true" />
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* Sélecteur de Capacité si applicable */}
-              {availableCapacities.length > 0 && (
-                <div className="space-y-2 pt-3 border-t border-[#E8E4DC]">
-                  <div className="flex items-center justify-between">
-                    <label 
-                      htmlFor="user-capacity-select" 
-                      className="text-xs text-zinc-600 uppercase tracking-wider font-bold"
-                    >
-                      {selectedCapacity && selectedCapacity.includes('RAM') ? 'Configuration (Stockage & RAM) :' : 'Capacité :'} <span className="text-zinc-900 font-extrabold normal-case text-sm ml-1">{selectedCapacity}</span>
-                    </label>
-                    <span className="text-[11px] text-zinc-600 font-medium">{availableCapacities.length} options</span>
-                  </div>
-
-                  <div className="relative">
-                    <select
-                      id="user-capacity-select"
-                      value={selectedCapacity}
-                      onChange={(e) => setSelectedCapacity(e.target.value)}
-                      className="w-full bg-white hover:bg-zinc-50 border-2 border-[#E8E4DC] focus:border-gold rounded-2xl px-4 py-3 text-sm font-bold text-zinc-900 outline-none transition-all cursor-pointer appearance-none pr-10 shadow-sm"
-                    >
-                      {availableCapacities.map((item) => {
-                        const itemWithSimPrice = item.price + currentSimDelta;
-                        return (
-                          <option key={item.capacity} value={item.capacity}>
-                            {item.capacity} — {formatPrice(itemWithSimPrice)} FCFA
-                          </option>
-                        );
-                      })}
-                    </select>
-                    <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-zinc-600">
-                      <ChevronDown className="w-4 h-4" aria-hidden="true" />
-                    </div>
-                  </div>
-                </div>
-              )}
-            </>
-          )}
+              </div>
+            )}
+          </div>
 
           {/* Fiche Technique & Détails (Style Amazon épuré sans aucun emoji) */}
           {technicalDetails.length > 0 && (
