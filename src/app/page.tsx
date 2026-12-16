@@ -95,6 +95,35 @@ const categories = [
 
 const phoneBrands = ['Iphones', 'Samsung', 'Google Pixel', 'Redmi', 'Huawei', 'Tecno', 'Infinix', 'Honor', 'Itel', 'OALE'];
 
+const DEFAULT_PRODUCT_INDEX = new Map<string, number>(
+  (defaultProducts as Product[]).map((p, idx) => [String(p.id), idx])
+);
+
+function getCategorySortOrder(product: Product): number {
+  const cat = (product.category || 'phones').toLowerCase();
+  if (cat === 'phones' || cat === 'smartphones') return 1;
+  if (cat === 'computers' || cat === 'ordinateurs') return 2;
+  if (cat === 'tablets' || cat === 'tablettes') return 3;
+  if (cat === 'tv') return 4;
+  if (cat === 'appliances' || cat === 'electromenager') return 5;
+  if (cat === 'tech' || cat === 'accessories' || cat === 'audio' || cat === 'boomers') return 6;
+  if (cat === 'mobility' || cat === 'motos') return 7;
+  if (cat === 'solar' || cat === 'solaire') return 8;
+  if (cat === 'promotion' || cat === 'promotions' || cat === 'promo') return 9;
+  return 99;
+}
+
+function getPhoneBrandSortOrder(product: Product): number {
+  const nameLower = String(product.name || '').toLowerCase();
+  const brandLower = String(product.brand || '').toLowerCase();
+  if (isAppleBrand(product.brand) || nameLower.includes('iphone')) return 0;
+  const idx = phoneBrands.findIndex(b => {
+    const bl = b.toLowerCase();
+    return brandLower === bl || nameLower.includes(bl);
+  });
+  return idx !== -1 ? idx : 99;
+}
+
 function isAndroidPhoneProduct(p?: any): boolean {
   if (!p) return false;
   const isPhone = p.category === 'phones' || !p.category;
@@ -827,6 +856,23 @@ export default function Home() {
       });
     }
     
+    // 4. Tri strict dans l'ordre du menu (iPhones en premier, puis smartphones, ordinateurs, tablettes, TV, électroménager, accessoires, motos, solaire, promos)
+    filtered = [...filtered].sort((a, b) => {
+      const catDiff = getCategorySortOrder(a) - getCategorySortOrder(b);
+      if (catDiff !== 0) return catDiff;
+
+      if (getCategorySortOrder(a) === 1) {
+        const brandDiff = getPhoneBrandSortOrder(a) - getPhoneBrandSortOrder(b);
+        if (brandDiff !== 0) return brandDiff;
+      }
+
+      const idxA = DEFAULT_PRODUCT_INDEX.has(String(a.id)) ? DEFAULT_PRODUCT_INDEX.get(String(a.id))! : Number.MAX_SAFE_INTEGER;
+      const idxB = DEFAULT_PRODUCT_INDEX.has(String(b.id)) ? DEFAULT_PRODUCT_INDEX.get(String(b.id))! : Number.MAX_SAFE_INTEGER;
+      if (idxA !== idxB) return idxA - idxB;
+
+      return String(a.name || '').localeCompare(String(b.name || ''), 'fr', { sensitivity: 'base' });
+    });
+
     return filtered;
   }, [searchQuery, selectedCategory, selectedBrand, localProducts]);
 
