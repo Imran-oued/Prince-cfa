@@ -127,9 +127,10 @@ function getPhoneBrandSortOrder(product: Product): number {
 function getIPhoneModelScore(product: Product): number {
   const n = String(product.name || '').toLowerCase();
   const genMatch = n.match(/iphone\s*(\d{1,2})/);
-  const gen = genMatch ? parseInt(genMatch[1], 10) : 0;
+  const isDuo = n.includes('duo') || n.includes('fold') || n.includes('ultra');
+  const gen = genMatch ? parseInt(genMatch[1], 10) : (isDuo ? 18 : 0);
   let tier = 15;
-  if (n.includes('duo') || n.includes('fold') || n.includes('ultra')) tier = 50;
+  if (isDuo) tier = 50;
   else if (n.includes('pro max') || n.includes('promax')) tier = 40;
   else if (/\bpro\b/.test(n)) tier = 30;
   else if (/\bplus\b/.test(n)) tier = 20;

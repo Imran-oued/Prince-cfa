@@ -2419,7 +2419,7 @@ export const products = [
   },
   {
     "id": "pcfa-18duo",
-    "name": "iPhone 18 Duo",
+    "name": "iPhone Duo",
     "category": "phones",
     "warranty": "Garantie 1 Mois",
     "brand": "Iphones",
@@ -2473,7 +2473,7 @@ export const products = [
       "/products/apple/iphone-18-duo-unfolded-v3.jpg"
     ],
     "specs": {
-      "model": "iPhone 18 Duo (iPhone Duo Pliable)",
+      "model": "iPhone Duo (Pliable)",
       "storage": "256 Go",
       "ram": "12",
       "batteryCapacity": 4883,
@@ -2486,7 +2486,7 @@ export const products = [
       "connectivity": "Modem Apple C2, Wi-Fi 7 tri-bande, Bluetooth 6.0, UWB 2e gén., USB-C (50% en 20 min), MagSafe, Qi2 & Satellite"
     },
     "accessories": "Câble de charge USB-C officiel, Documentation Apple, Extracteur de SIM",
-    "desc": "Nouveauté historique chez Apple : l'iPhone 18 Duo (iPhone Duo) inaugure le tout premier smartphone pliable format livre de la marque. Doté d'un châssis et d'une charnière haute précision en Titane Grade 5 (résistant à l'eau IP68), il passe d'un format passeport ultra-maniable avec écran externe OLED de 5,4 pouces à une vaste toile de travail Super Retina XDR de 7,6 pouces ProMotion 120Hz (3000 nits) avec finition nano-texturée anti-reflet et sans pli visible. Propulsé par la puce Apple A20 Pro avec chambre à vapeur, 12 Go de RAM LPDDR5X et iOS 27 optimisé pour le multitâche Split View, le mode posé autonome et Apple Intelligence, il prend même en charge l'Apple Pencil (USB-C). Côté photo, son double capteur 48MP Fusion offre la vidéo 4K 120 i/s Dolby Vision et le mode exclusif Duo Preview sur l'écran externe, le tout alimenté par une double batterie de 4 883 mAh avec charge rapide USB-C et MagSafe."
+    "desc": "Nouveauté historique chez Apple : l'iPhone Duo inaugure le tout premier smartphone pliable format livre de la marque. Doté d'un châssis et d'une charnière haute précision en Titane Grade 5 (résistant à l'eau IP68), il passe d'un format passeport ultra-maniable avec écran externe OLED de 5,4 pouces à une vaste toile de travail Super Retina XDR de 7,6 pouces ProMotion 120Hz (3000 nits) avec finition nano-texturée anti-reflet et sans pli visible. Propulsé par la puce Apple A20 Pro avec chambre à vapeur, 12 Go de RAM LPDDR5X et iOS 27 optimisé pour le multitâche Split View, le mode posé autonome et Apple Intelligence, il prend même en charge l'Apple Pencil (USB-C). Côté photo, son double capteur 48MP Fusion offre la vidéo 4K 120 i/s Dolby Vision et le mode exclusif Duo Preview sur l'écran externe, le tout alimenté par une double batterie de 4 883 mAh avec charge rapide USB-C et MagSafe."
   },
   {
     "id": "pcfa-pixel6a",
