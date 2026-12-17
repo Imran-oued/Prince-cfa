@@ -2428,7 +2428,7 @@ export const products = [
     "stock": 10,
     "price": 2500000,
     "shortDesc": "Le tout premier iPhone pliable d'Apple : écran interne 7,6\" Super Retina XDR sans pli visible, écran externe 5,4\", puce Apple A20 Pro, 12 Go RAM et châssis Titane Grade 5.",
-    "image": "/products/apple/iphone-18-duo-nightsky-v2.jpg",
+    "image": "/products/apple/iphone-18-duo-nightsky-v3.jpg",
     "rating": 5,
     "colors": [
       "Night Sky (Noir Nuit)",
@@ -2468,9 +2468,9 @@ export const products = [
       }
     ],
     "images": [
-      "/products/apple/iphone-18-duo-nightsky-v2.jpg",
-      "/products/apple/iphone-18-duo-starwhite-v2.jpg",
-      "/products/apple/iphone-18-duo-folded-v2.jpg"
+      "/products/apple/iphone-18-duo-nightsky-v3.jpg",
+      "/products/apple/iphone-18-duo-starwhite-v3.jpg",
+      "/products/apple/iphone-18-duo-unfolded-v3.jpg"
     ],
     "specs": {
       "model": "iPhone 18 Duo (iPhone Duo Pliable)",
