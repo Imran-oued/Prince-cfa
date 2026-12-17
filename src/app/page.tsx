@@ -124,6 +124,26 @@ function getPhoneBrandSortOrder(product: Product): number {
   return idx !== -1 ? idx : 99;
 }
 
+function getProductCreatedAtMs(product: any): number {
+  if (!product) return 0;
+  const raw = product.createdAt;
+  if (typeof raw === 'number' && isFinite(raw)) return raw;
+  if (typeof raw === 'string' && raw.trim()) {
+    const parsed = Date.parse(raw);
+    if (!isNaN(parsed)) return parsed;
+  }
+  if (raw && typeof raw === 'object') {
+    const secs = raw.seconds ?? raw._seconds;
+    if (typeof secs === 'number') return secs * 1000;
+  }
+  const idMatch = String(product.id || '').match(/^p-(\d{12,15})$/);
+  if (idMatch) {
+    const ts = Number(idMatch[1]);
+    if (isFinite(ts)) return ts;
+  }
+  return 0;
+}
+
 function isAndroidPhoneProduct(p?: any): boolean {
   if (!p) return false;
   const isPhone = p.category === 'phones' || !p.category;
@@ -856,7 +876,7 @@ export default function Home() {
       });
     }
     
-    // 4. Tri strict dans l'ordre du menu (iPhones en premier, puis smartphones, ordinateurs, tablettes, TV, électroménager, accessoires, motos, solaire, promos)
+    // 4. Tri strict dans l'ordre du menu, puis les produits ajoutés le plus récemment en premier dans leur catégorie
     filtered = [...filtered].sort((a, b) => {
       const catDiff = getCategorySortOrder(a) - getCategorySortOrder(b);
       if (catDiff !== 0) return catDiff;
@@ -865,6 +885,9 @@ export default function Home() {
         const brandDiff = getPhoneBrandSortOrder(a) - getPhoneBrandSortOrder(b);
         if (brandDiff !== 0) return brandDiff;
       }
+
+      const timeDiff = getProductCreatedAtMs(b) - getProductCreatedAtMs(a);
+      if (timeDiff !== 0) return timeDiff;
 
       const idxA = DEFAULT_PRODUCT_INDEX.has(String(a.id)) ? DEFAULT_PRODUCT_INDEX.get(String(a.id))! : Number.MAX_SAFE_INTEGER;
       const idxB = DEFAULT_PRODUCT_INDEX.has(String(b.id)) ? DEFAULT_PRODUCT_INDEX.get(String(b.id))! : Number.MAX_SAFE_INTEGER;
