@@ -1534,7 +1534,22 @@ export default function ProductDrawer({
                     : 'bg-[#FFA41C] hover:bg-[#FA8900] active:bg-[#EB7C00] border-[#FF8F00] text-[#0F1111] shadow-sm hover:shadow active:scale-[0.99] cursor-pointer'
                 }`}
               >
-                <Zap className="w-4 h-4 fill-current stroke-[1.5]" />
+                <svg
+                  className="w-[18px] h-[18px] flex-shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M10.2 20H4.5a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1h13a1 1 0 0 1 1 1v3.8" />
+                  <path d="M7.5 9V5.8a3.5 3.5 0 0 1 7 0V9" />
+                  <circle cx="16.8" cy="16.8" r="5.2" />
+                  <path d="M16.8 14v5.6" />
+                  <path d="M18.4 15.4c-.35-.45-.9-.7-1.6-.7-.95 0-1.55.45-1.55 1.05 0 .7.65.95 1.55 1.15.9.2 1.6.45 1.6 1.15 0 .65-.65 1.1-1.6 1.1-.75 0-1.35-.25-1.7-.7" />
+                </svg>
                 <span>Acheter cet article</span>
               </button>
             </div>
