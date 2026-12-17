@@ -124,6 +124,19 @@ function getPhoneBrandSortOrder(product: Product): number {
   return idx !== -1 ? idx : 99;
 }
 
+function getIPhoneModelScore(product: Product): number {
+  const n = String(product.name || '').toLowerCase();
+  const genMatch = n.match(/iphone\s*(\d{1,2})/);
+  const gen = genMatch ? parseInt(genMatch[1], 10) : 0;
+  let tier = 15;
+  if (n.includes('duo') || n.includes('fold') || n.includes('ultra')) tier = 50;
+  else if (n.includes('pro max') || n.includes('promax')) tier = 40;
+  else if (/\bpro\b/.test(n)) tier = 30;
+  else if (/\bplus\b/.test(n)) tier = 20;
+  else if (/\bair\b|\bmini\b/.test(n)) tier = 10;
+  return gen * 100 + tier;
+}
+
 function getProductCreatedAtMs(product: any): number {
   if (!product) return 0;
   const raw = product.createdAt;
@@ -882,8 +895,15 @@ export default function Home() {
       if (catDiff !== 0) return catDiff;
 
       if (getCategorySortOrder(a) === 1) {
-        const brandDiff = getPhoneBrandSortOrder(a) - getPhoneBrandSortOrder(b);
-        if (brandDiff !== 0) return brandDiff;
+        const brandA = getPhoneBrandSortOrder(a);
+        const brandB = getPhoneBrandSortOrder(b);
+        if (brandA !== brandB) return brandA - brandB;
+
+        // Pour les iPhones : classer du plus récent/haut de gamme au plus ancien (iPhone 18 Duo en 1er, 18 Pro Max, 18 Pro, 18, 17..., 11)
+        if (brandA === 0) {
+          const scoreDiff = getIPhoneModelScore(b) - getIPhoneModelScore(a);
+          if (scoreDiff !== 0) return scoreDiff;
+        }
       }
 
       const timeDiff = getProductCreatedAtMs(b) - getProductCreatedAtMs(a);
