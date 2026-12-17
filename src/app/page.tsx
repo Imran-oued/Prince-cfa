@@ -166,7 +166,7 @@ function isAndroidPhoneProduct(p?: any): boolean {
 }
 
 // Liste des anciens produits définitivement supprimés / exclus
-const EXCLUDED_PRODUCT_IDS = new Set(["pcfa-promo-vip-pack", "pcfa-se3"]);
+const EXCLUDED_PRODUCT_IDS = new Set(["pcfa-promo-vip-pack", "pcfa-se3", "pcfa-18"]);
 
 function sanitizeCatalogProducts(prods: Product[]): Product[] {
   if (!Array.isArray(prods)) return [];

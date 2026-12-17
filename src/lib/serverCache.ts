@@ -12,7 +12,7 @@ interface ProductsCacheEntry {
 
 let productsCache: ProductsCacheEntry | null = null;
 const PRODUCTS_TTL_MS = 30 * 1000; // 30 secondes pour une fraîcheur maximale (réactivité instantanée pour l'admin)
-const PERMANENTLY_EXCLUDED_IDS = new Set(["pcfa-promo-vip-pack", "pcfa-se3"]);
+const PERMANENTLY_EXCLUDED_IDS = new Set(["pcfa-promo-vip-pack", "pcfa-se3", "pcfa-18"]);
 
 function buildCacheEntry(products: any[], ttlMs: number): ProductsCacheEntry {
   const jsonString = JSON.stringify({ success: true, products });
