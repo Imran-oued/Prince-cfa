@@ -1518,7 +1518,24 @@ export default function ProductDrawer({
                   </>
                 ) : (
                   <>
-                    <ShoppingBag className="w-4 h-4 stroke-[2.2]" />
+                    <svg
+                      className="w-[18px] h-[18px] flex-shrink-0"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M2.5 4h2.2l2.3 10.2h10.8a1.5 1.5 0 0 0 1.45-1.12L21 6.8h-4.5" />
+                      <path d="M5.4 6.8h5.1" />
+                      <path d="M7 14.2a1.9 1.9 0 0 0 0 3.8h12" />
+                      <circle cx="8.5" cy="20.2" r="1.5" />
+                      <circle cx="17.5" cy="20.2" r="1.5" />
+                      <path d="M13.5 3.5v8" />
+                      <path d="M10.8 8.8l2.7 2.7 2.7-2.7" />
+                    </svg>
                     <span>Ajouter au panier</span>
                   </>
                 )}
