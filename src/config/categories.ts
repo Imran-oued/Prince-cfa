@@ -110,7 +110,7 @@ export const PRODUCT_CATEGORIES: Record<string, CategoryDefinition> = {
         options: [
           { label: "Simple SIM", value: "single_sim" },
           { label: "double sim physique", value: "dual_sim_physical" },
-          { label: "1 e-sim+1 sim physique", value: "sim_and_esim" },
+          { label: "esim+sim physique", value: "sim_and_esim" },
           { label: "e-sim", value: "esim_only" },
         ],
         required: false,
@@ -902,8 +902,8 @@ export function isStorageVariantCategory(categoryId: string): boolean {
 export const IPHONE_SIM_TYPES = [
   { 
     id: "sim_and_esim", 
-    label: "1 e-sim+1 sim physique", 
-    shortLabel: "1 e-sim+1 sim physique",
+    label: "esim+sim physique", 
+    shortLabel: "esim+sim physique",
     description: "",
     defaultDelta: 0,
     badge: "Standard" 

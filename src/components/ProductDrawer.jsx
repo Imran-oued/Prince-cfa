@@ -56,7 +56,7 @@ export const formatCleanSimLabel = (raw) => {
   if (s === 'esim_only' || (s.includes('esim') && !s.includes('physique'))) {
     return 'e-sim';
   }
-  return '1 e-sim+1 sim physique';
+  return 'esim+sim physique';
 };
 
 export const isSimTypeMatch = (a, b) => {
@@ -444,7 +444,7 @@ export default function ProductDrawer({
     // Fallback par défaut uniquement pour iPhone : 1 seul format standard, JAMAIS de faux formats fantômes (+30k / -20k)
     if (isIPhone) {
       return [
-        { id: 'sim_and_esim', label: '1 e-sim+1 sim physique', delta: 0 }
+        { id: 'sim_and_esim', label: 'esim+sim physique', delta: 0 }
       ];
     }
     return [];

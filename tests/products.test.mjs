@@ -710,7 +710,7 @@ test("16. Android phones: SIM format, simPricing, and colors are strictly stripp
     desc: "Smartphone Redmi Note 13 Pro 5G avec capteur 200MP et charge 67W.",
     colors: ["Noir", "Bleu"],
     simPricing: {
-      sim_and_esim: { enabled: true, delta: 0, label: "1 e-sim+1 sim physique" }
+      sim_and_esim: { enabled: true, delta: 0, label: "esim+sim physique" }
     },
     specs: {
       storage: "256 Go",
@@ -758,11 +758,11 @@ test("17. iPhone Single SIM configuration strictly limits options without phanto
     desc: "iPhone 12 avec puce A14 Bionic et écran OLED Super Retina.",
     colors: ["Bleu", "Noir"],
     simPricing: {
-      sim_and_esim: { enabled: true, delta: 0, label: "1 e-sim+1 sim physique" }
+      sim_and_esim: { enabled: true, delta: 0, label: "esim+sim physique" }
     },
     variants: [
-      { id: "var-1", simType: "1 e-sim+1 sim physique", simTypeId: "sim_and_esim", storage: "64 Go", color: "Bleu", price: 130000, active: true },
-      { id: "var-2", simType: "1 e-sim+1 sim physique", simTypeId: "sim_and_esim", storage: "64 Go", color: "Noir", price: 130000, active: true },
+      { id: "var-1", simType: "esim+sim physique", simTypeId: "sim_and_esim", storage: "64 Go", color: "Bleu", price: 130000, active: true },
+      { id: "var-2", simType: "esim+sim physique", simTypeId: "sim_and_esim", storage: "64 Go", color: "Noir", price: 130000, active: true },
     ],
     specs: {
       storage: "64 Go",
@@ -776,7 +776,7 @@ test("17. iPhone Single SIM configuration strictly limits options without phanto
   assert.equal(cleaned.cleanedProduct.variants.length, 2);
 
   const uniqueSimTypes = Array.from(new Set(cleaned.cleanedProduct.variants.map(v => v.simType)));
-  assert.deepEqual(uniqueSimTypes, ["1 e-sim+1 sim physique"], "Doit contenir uniquement le format SIM configuré dans l'admin");
+  assert.deepEqual(uniqueSimTypes, ["esim+sim physique"], "Doit contenir uniquement le format SIM configuré dans l'admin");
   assert.equal(uniqueSimTypes.length, 1, "Un seul format SIM configuré dans l'admin ne doit pas en inventer d'autres");
 });
 

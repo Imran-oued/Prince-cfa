@@ -21,7 +21,7 @@ export const products = [
       "sim_and_esim": {
         "enabled": true,
         "delta": 0,
-        "label": "1 e-sim+1 sim physique"
+        "label": "esim+sim physique"
       }
     },
     "storageOptions": [
@@ -33,7 +33,7 @@ export const products = [
     "variants": [
       {
         "id": "sim_and_esim-128_Go-Noir",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Noir",
@@ -42,7 +42,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-128_Go-Blanc",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Blanc",
@@ -51,7 +51,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-128_Go-Mauve",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Mauve",
@@ -60,7 +60,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-128_Go-Vert",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Vert",
@@ -69,7 +69,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-128_Go-Jaune",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Jaune",
@@ -78,7 +78,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-128_Go-Rouge",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Rouge",
@@ -122,7 +122,7 @@ export const products = [
       "sim_and_esim": {
         "enabled": true,
         "delta": 0,
-        "label": "1 e-sim+1 sim physique"
+        "label": "esim+sim physique"
       }
     },
     "storageOptions": [
@@ -134,7 +134,7 @@ export const products = [
     "variants": [
       {
         "id": "sim_and_esim-256_Go-Gris_sideral",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Gris sidéral",
@@ -143,7 +143,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Argent",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Argent",
@@ -152,7 +152,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Vert_nuit",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Vert nuit",
@@ -161,7 +161,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Or",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Or",
@@ -204,7 +204,7 @@ export const products = [
       "sim_and_esim": {
         "enabled": true,
         "delta": 0,
-        "label": "1 e-sim+1 sim physique"
+        "label": "esim+sim physique"
       }
     },
     "storageOptions": [
@@ -220,7 +220,7 @@ export const products = [
     "variants": [
       {
         "id": "sim_and_esim-64_Go-Bleu",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "64 Go",
         "color": "Bleu",
@@ -229,7 +229,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-64_Go-Noir",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "64 Go",
         "color": "Noir",
@@ -238,7 +238,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-64_Go-Blanc",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "64 Go",
         "color": "Blanc",
@@ -247,7 +247,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-64_Go-Vert",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "64 Go",
         "color": "Vert",
@@ -256,7 +256,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-64_Go-Mauve",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "64 Go",
         "color": "Mauve",
@@ -265,7 +265,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-128_Go-Bleu",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Bleu",
@@ -274,7 +274,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-128_Go-Noir",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Noir",
@@ -283,7 +283,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-128_Go-Blanc",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Blanc",
@@ -292,7 +292,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-128_Go-Vert",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Vert",
@@ -301,7 +301,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-128_Go-Mauve",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Mauve",
@@ -345,7 +345,7 @@ export const products = [
       "sim_and_esim": {
         "enabled": true,
         "delta": 0,
-        "label": "1 e-sim+1 sim physique"
+        "label": "esim+sim physique"
       }
     },
     "storageOptions": [
@@ -357,7 +357,7 @@ export const products = [
     "variants": [
       {
         "id": "sim_and_esim-128_Go-Minuit",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Minuit",
@@ -366,7 +366,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-128_Go-Lumiere_stellaire",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Lumière stellaire",
@@ -375,7 +375,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-128_Go-Bleu",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Bleu",
@@ -384,7 +384,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-128_Go-Rose",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Rose",
@@ -393,7 +393,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-128_Go-Vert",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Vert",
@@ -436,7 +436,7 @@ export const products = [
       "sim_and_esim": {
         "enabled": true,
         "delta": 0,
-        "label": "1 e-sim+1 sim physique"
+        "label": "esim+sim physique"
       }
     },
     "storageOptions": [
@@ -448,7 +448,7 @@ export const products = [
     "variants": [
       {
         "id": "sim_and_esim-256_Go-Bleu_alpin",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Bleu alpin",
@@ -457,7 +457,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Graphite",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Graphite",
@@ -466,7 +466,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Argent",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Argent",
@@ -475,7 +475,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Or",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Or",
@@ -517,7 +517,7 @@ export const products = [
       "sim_and_esim": {
         "enabled": true,
         "delta": 0,
-        "label": "1 e-sim+1 sim physique"
+        "label": "esim+sim physique"
       }
     },
     "storageOptions": [
@@ -533,7 +533,7 @@ export const products = [
     "variants": [
       {
         "id": "sim_and_esim-128_Go-Bleu_alpin",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Bleu alpin",
@@ -542,7 +542,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-128_Go-Graphite",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Graphite",
@@ -551,7 +551,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-128_Go-Argent",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Argent",
@@ -560,7 +560,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-128_Go-Or",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Or",
@@ -569,7 +569,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Bleu_alpin",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Bleu alpin",
@@ -578,7 +578,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Graphite",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Graphite",
@@ -587,7 +587,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Argent",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Argent",
@@ -596,7 +596,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Or",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Or",
@@ -1004,7 +1004,7 @@ export const products = [
       "sim_and_esim": {
         "enabled": true,
         "delta": 0,
-        "label": "1 e-sim+1 sim physique"
+        "label": "esim+sim physique"
       }
     },
     "storageOptions": [
@@ -1016,7 +1016,7 @@ export const products = [
     "variants": [
       {
         "id": "sim_and_esim-256_Go_1SIM-Bleu_outremer",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go 1SIM",
         "color": "Bleu outremer",
@@ -1025,7 +1025,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go_1SIM-Sarcelle",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go 1SIM",
         "color": "Sarcelle",
@@ -1034,7 +1034,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go_1SIM-Rose",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go 1SIM",
         "color": "Rose",
@@ -1043,7 +1043,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go_1SIM-Blanc",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go 1SIM",
         "color": "Blanc",
@@ -1052,7 +1052,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go_1SIM-Noir",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go 1SIM",
         "color": "Noir",
@@ -1297,7 +1297,7 @@ export const products = [
       "sim_and_esim": {
         "enabled": true,
         "delta": 0,
-        "label": "1 e-sim+1 sim physique"
+        "label": "esim+sim physique"
       }
     },
     "storageOptions": [
@@ -1317,7 +1317,7 @@ export const products = [
     "variants": [
       {
         "id": "sim_and_esim-256_Go-Bleu_Ciel_Celeste",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Bleu Ciel Céleste",
@@ -1326,7 +1326,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Blanc_Pur_Nuage",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Blanc Pur Nuage",
@@ -1335,7 +1335,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Or_Champagne",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Or Champagne",
@@ -1344,7 +1344,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Noir_Sideral",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Noir Sidéral",
@@ -1353,7 +1353,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-512_Go-Bleu_Ciel_Celeste",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "512 Go",
         "color": "Bleu Ciel Céleste",
@@ -1362,7 +1362,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-512_Go-Blanc_Pur_Nuage",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "512 Go",
         "color": "Blanc Pur Nuage",
@@ -1371,7 +1371,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-512_Go-Or_Champagne",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "512 Go",
         "color": "Or Champagne",
@@ -1380,7 +1380,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-512_Go-Noir_Sideral",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "512 Go",
         "color": "Noir Sidéral",
@@ -1389,7 +1389,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-1_To-Bleu_Ciel_Celeste",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "1 To",
         "color": "Bleu Ciel Céleste",
@@ -1398,7 +1398,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-1_To-Blanc_Pur_Nuage",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "1 To",
         "color": "Blanc Pur Nuage",
@@ -1407,7 +1407,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-1_To-Or_Champagne",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "1 To",
         "color": "Or Champagne",
@@ -1416,7 +1416,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-1_To-Noir_Sideral",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "1 To",
         "color": "Noir Sidéral",
@@ -1458,7 +1458,7 @@ export const products = [
       "sim_and_esim": {
         "enabled": true,
         "delta": 0,
-        "label": "1 e-sim+1 sim physique"
+        "label": "esim+sim physique"
       }
     },
     "storageOptions": [
@@ -1478,7 +1478,7 @@ export const products = [
     "variants": [
       {
         "id": "sim_and_esim-128_Go-Noir_Minuit",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Noir Minuit",
@@ -1487,7 +1487,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-128_Go-Blanc_Pur",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Blanc Pur",
@@ -1496,7 +1496,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-128_Go-Vert_Sauge",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Vert Sauge",
@@ -1505,7 +1505,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-128_Go-Lavande",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Lavande",
@@ -1514,7 +1514,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Noir_Minuit",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Noir Minuit",
@@ -1523,7 +1523,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Blanc_Pur",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Blanc Pur",
@@ -1532,7 +1532,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Vert_Sauge",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Vert Sauge",
@@ -1541,7 +1541,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Lavande",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Lavande",
@@ -1550,7 +1550,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-512_Go-Noir_Minuit",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "512 Go",
         "color": "Noir Minuit",
@@ -1559,7 +1559,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-512_Go-Blanc_Pur",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "512 Go",
         "color": "Blanc Pur",
@@ -1568,7 +1568,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-512_Go-Vert_Sauge",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "512 Go",
         "color": "Vert Sauge",
@@ -1577,7 +1577,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-512_Go-Lavande",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "512 Go",
         "color": "Lavande",
@@ -1618,7 +1618,7 @@ export const products = [
       "sim_and_esim": {
         "enabled": true,
         "delta": 0,
-        "label": "1 e-sim+1 sim physique"
+        "label": "esim+sim physique"
       }
     },
     "storageOptions": [
@@ -1638,7 +1638,7 @@ export const products = [
     "variants": [
       {
         "id": "sim_and_esim-256_Go-Titane_Bleu_Ocean",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Titane Bleu Océan",
@@ -1647,7 +1647,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Titane_Argent_Naturel",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Titane Argent Naturel",
@@ -1656,7 +1656,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Titane_Orange_Cosmique",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Titane Orange Cosmique",
@@ -1665,7 +1665,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-512_Go-Titane_Bleu_Ocean",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "512 Go",
         "color": "Titane Bleu Océan",
@@ -1674,7 +1674,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-512_Go-Titane_Argent_Naturel",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "512 Go",
         "color": "Titane Argent Naturel",
@@ -1683,7 +1683,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-512_Go-Titane_Orange_Cosmique",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "512 Go",
         "color": "Titane Orange Cosmique",
@@ -1692,7 +1692,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-1_To-Titane_Bleu_Ocean",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "1 To",
         "color": "Titane Bleu Océan",
@@ -1701,7 +1701,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-1_To-Titane_Argent_Naturel",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "1 To",
         "color": "Titane Argent Naturel",
@@ -1710,7 +1710,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-1_To-Titane_Orange_Cosmique",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "1 To",
         "color": "Titane Orange Cosmique",
@@ -1750,7 +1750,7 @@ export const products = [
       "sim_and_esim": {
         "enabled": true,
         "delta": 0,
-        "label": "1 e-sim+1 sim physique"
+        "label": "esim+sim physique"
       }
     },
     "storageOptions": [
@@ -1774,7 +1774,7 @@ export const products = [
     "variants": [
       {
         "id": "sim_and_esim-256_Go-Titane_Bleu_Ocean",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Titane Bleu Océan",
@@ -1783,7 +1783,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Titane_Argent_Naturel",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Titane Argent Naturel",
@@ -1792,7 +1792,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Titane_Orange_Cosmique",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Titane Orange Cosmique",
@@ -1801,7 +1801,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-512_Go-Titane_Bleu_Ocean",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "512 Go",
         "color": "Titane Bleu Océan",
@@ -1810,7 +1810,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-512_Go-Titane_Argent_Naturel",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "512 Go",
         "color": "Titane Argent Naturel",
@@ -1819,7 +1819,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-512_Go-Titane_Orange_Cosmique",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "512 Go",
         "color": "Titane Orange Cosmique",
@@ -1828,7 +1828,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-1_To-Titane_Bleu_Ocean",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "1 To",
         "color": "Titane Bleu Océan",
@@ -1837,7 +1837,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-1_To-Titane_Argent_Naturel",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "1 To",
         "color": "Titane Argent Naturel",
@@ -1846,7 +1846,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-1_To-Titane_Orange_Cosmique",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "1 To",
         "color": "Titane Orange Cosmique",
@@ -1855,7 +1855,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-2_To-Titane_Bleu_Ocean",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "2 To",
         "color": "Titane Bleu Océan",
@@ -1864,7 +1864,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-2_To-Titane_Argent_Naturel",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "2 To",
         "color": "Titane Argent Naturel",
@@ -1873,7 +1873,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-2_To-Titane_Orange_Cosmique",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "2 To",
         "color": "Titane Orange Cosmique",
@@ -1914,7 +1914,7 @@ export const products = [
       "sim_and_esim": {
         "enabled": true,
         "delta": 0,
-        "label": "1 e-sim+1 sim physique"
+        "label": "esim+sim physique"
       }
     },
     "storageOptions": [
@@ -1934,7 +1934,7 @@ export const products = [
     "variants": [
       {
         "id": "sim_and_esim-128_Go-Bleu_Glacier",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Bleu Glacier",
@@ -1943,7 +1943,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-128_Go-Titane_Platine_Argent",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Titane Platine Argent",
@@ -1952,7 +1952,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-128_Go-Titane_Noir_Onyx",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Titane Noir Onyx",
@@ -1961,7 +1961,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-128_Go-Titane_Bordeaux",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "128 Go",
         "color": "Titane Bordeaux",
@@ -1970,7 +1970,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Bleu_Glacier",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Bleu Glacier",
@@ -1979,7 +1979,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Titane_Platine_Argent",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Titane Platine Argent",
@@ -1988,7 +1988,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Titane_Noir_Onyx",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Titane Noir Onyx",
@@ -1997,7 +1997,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Titane_Bordeaux",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Titane Bordeaux",
@@ -2006,7 +2006,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-512_Go-Bleu_Glacier",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "512 Go",
         "color": "Bleu Glacier",
@@ -2015,7 +2015,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-512_Go-Titane_Platine_Argent",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "512 Go",
         "color": "Titane Platine Argent",
@@ -2024,7 +2024,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-512_Go-Titane_Noir_Onyx",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "512 Go",
         "color": "Titane Noir Onyx",
@@ -2033,7 +2033,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-512_Go-Titane_Bordeaux",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "512 Go",
         "color": "Titane Bordeaux",
@@ -2075,7 +2075,7 @@ export const products = [
       "sim_and_esim": {
         "enabled": true,
         "delta": 0,
-        "label": "1 e-sim+1 sim physique"
+        "label": "esim+sim physique"
       }
     },
     "storageOptions": [
@@ -2095,7 +2095,7 @@ export const products = [
     "variants": [
       {
         "id": "sim_and_esim-256_Go-Titane_Noir_Onyx",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Titane Noir Onyx",
@@ -2104,7 +2104,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Titane_Platine_Argent",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Titane Platine Argent",
@@ -2113,7 +2113,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Titane_Bordeaux_Imperial",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Titane Bordeaux Impérial",
@@ -2122,7 +2122,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Titane_Bleu_Glacier",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Titane Bleu Glacier",
@@ -2131,7 +2131,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-512_Go-Titane_Noir_Onyx",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "512 Go",
         "color": "Titane Noir Onyx",
@@ -2140,7 +2140,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-512_Go-Titane_Platine_Argent",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "512 Go",
         "color": "Titane Platine Argent",
@@ -2149,7 +2149,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-512_Go-Titane_Bordeaux_Imperial",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "512 Go",
         "color": "Titane Bordeaux Impérial",
@@ -2158,7 +2158,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-512_Go-Titane_Bleu_Glacier",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "512 Go",
         "color": "Titane Bleu Glacier",
@@ -2167,7 +2167,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-1_To-Titane_Noir_Onyx",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "1 To",
         "color": "Titane Noir Onyx",
@@ -2176,7 +2176,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-1_To-Titane_Platine_Argent",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "1 To",
         "color": "Titane Platine Argent",
@@ -2185,7 +2185,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-1_To-Titane_Bordeaux_Imperial",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "1 To",
         "color": "Titane Bordeaux Impérial",
@@ -2194,7 +2194,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-1_To-Titane_Bleu_Glacier",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "1 To",
         "color": "Titane Bleu Glacier",
@@ -2236,7 +2236,7 @@ export const products = [
       "sim_and_esim": {
         "enabled": true,
         "delta": 0,
-        "label": "1 e-sim+1 sim physique"
+        "label": "esim+sim physique"
       }
     },
     "storageOptions": [
@@ -2260,7 +2260,7 @@ export const products = [
     "variants": [
       {
         "id": "sim_and_esim-256_Go-Titane_Noir_Onyx",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Titane Noir Onyx",
@@ -2269,7 +2269,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Titane_Platine_Argent",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Titane Platine Argent",
@@ -2278,7 +2278,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Titane_Bordeaux_Imperial",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Titane Bordeaux Impérial",
@@ -2287,7 +2287,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Titane_Bleu_Glacier",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Titane Bleu Glacier",
@@ -2296,7 +2296,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-512_Go-Titane_Noir_Onyx",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "512 Go",
         "color": "Titane Noir Onyx",
@@ -2305,7 +2305,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-512_Go-Titane_Platine_Argent",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "512 Go",
         "color": "Titane Platine Argent",
@@ -2314,7 +2314,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-512_Go-Titane_Bordeaux_Imperial",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "512 Go",
         "color": "Titane Bordeaux Impérial",
@@ -2323,7 +2323,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-512_Go-Titane_Bleu_Glacier",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "512 Go",
         "color": "Titane Bleu Glacier",
@@ -2332,7 +2332,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-1_To-Titane_Noir_Onyx",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "1 To",
         "color": "Titane Noir Onyx",
@@ -2341,7 +2341,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-1_To-Titane_Platine_Argent",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "1 To",
         "color": "Titane Platine Argent",
@@ -2350,7 +2350,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-1_To-Titane_Bordeaux_Imperial",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "1 To",
         "color": "Titane Bordeaux Impérial",
@@ -2359,7 +2359,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-1_To-Titane_Bleu_Glacier",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "1 To",
         "color": "Titane Bleu Glacier",
@@ -2368,7 +2368,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-2_To-Titane_Noir_Onyx",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "2 To",
         "color": "Titane Noir Onyx",
@@ -2377,7 +2377,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-2_To-Titane_Platine_Argent",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "2 To",
         "color": "Titane Platine Argent",
@@ -2386,7 +2386,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-2_To-Titane_Bordeaux_Imperial",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "2 To",
         "color": "Titane Bordeaux Impérial",
@@ -2395,7 +2395,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-2_To-Titane_Bleu_Glacier",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "2 To",
         "color": "Titane Bleu Glacier",
@@ -2438,7 +2438,7 @@ export const products = [
       "sim_and_esim": {
         "enabled": true,
         "delta": 0,
-        "label": "1 e-sim+1 sim physique"
+        "label": "esim+sim physique"
       }
     },
     "storageOptions": [
@@ -2450,7 +2450,7 @@ export const products = [
     "variants": [
       {
         "id": "sim_and_esim-256_Go-Night_Sky",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Night Sky (Noir Nuit)",
@@ -2459,7 +2459,7 @@ export const products = [
       },
       {
         "id": "sim_and_esim-256_Go-Star_White",
-        "simType": "1 e-sim+1 sim physique",
+        "simType": "esim+sim physique",
         "simTypeId": "sim_and_esim",
         "storage": "256 Go",
         "color": "Star White (Blanc Étoile)",

@@ -200,7 +200,7 @@ const POPULAR_OTHER_PHONE_BRANDS = [
 ];
 
 const AVAILABLE_SIM_TYPES = [
-  { id: "sim_and_esim", label: "1 e-sim+1 sim physique" },
+  { id: "sim_and_esim", label: "esim+sim physique" },
   { id: "dual_sim_physical", label: "double sim physique" },
   { id: "esim_only", label: "e-sim" },
 ];
@@ -415,7 +415,7 @@ export default function AdminPage() {
   const [simBlocks, setSimBlocks] = useState<SimConfigBlock[]>([
     {
       simId: "sim_and_esim",
-      simLabel: "1 e-sim+1 sim physique",
+      simLabel: "esim+sim physique",
       capacities: [
         {
           id: "cap-128",
@@ -460,7 +460,7 @@ export default function AdminPage() {
 
   // Configuration professionnelle des variantes SIM pour téléphones (notamment iPhones)
   const DEFAULT_SIM_PRICING: Record<string, { enabled: boolean; delta: number; label: string }> = {
-    sim_and_esim: { enabled: true, delta: 0, label: "1 e-sim+1 sim physique" },
+    sim_and_esim: { enabled: true, delta: 0, label: "esim+sim physique" },
     dual_sim_physical: { enabled: false, delta: 0, label: "double sim physique" },
     esim_only: { enabled: false, delta: 0, label: "e-sim" },
   };
@@ -596,7 +596,7 @@ export default function AdminPage() {
     const newVariants: AppleVariant[] = [];
 
     const simConfigMap: Record<string, { label: string; delta: number }> = {
-      sim_and_esim: { label: "1 e-sim+1 sim physique", delta: 0 },
+      sim_and_esim: { label: "esim+sim physique", delta: 0 },
       dual_sim_physical: { label: "double sim physique", delta: 30000 },
       esim_only: { label: "e-sim", delta: -20000 },
     };
@@ -2550,7 +2550,7 @@ export default function AdminPage() {
 
     if (product.simPricing && typeof product.simPricing === "object") {
       setSimPricing({
-        sim_and_esim: product.simPricing.sim_and_esim ? { ...product.simPricing.sim_and_esim, label: "1 e-sim+1 sim physique" } : { enabled: false, delta: 0, label: "1 e-sim+1 sim physique" },
+        sim_and_esim: product.simPricing.sim_and_esim ? { ...product.simPricing.sim_and_esim, label: "esim+sim physique" } : { enabled: false, delta: 0, label: "esim+sim physique" },
         dual_sim_physical: product.simPricing.dual_sim_physical ? { ...product.simPricing.dual_sim_physical, label: "double sim physique" } : { enabled: false, delta: 0, label: "double sim physique" },
         esim_only: product.simPricing.esim_only ? { ...product.simPricing.esim_only, label: "e-sim" } : { enabled: false, delta: 0, label: "e-sim" },
       });
@@ -2581,7 +2581,7 @@ export default function AdminPage() {
         prodVariants.forEach((v: any) => {
           const simKey = v.simTypeId || (String(v.simType).includes("2") || String(v.simType).toLowerCase().includes("double") ? "dual_sim_physical" : String(v.simType).toLowerCase().includes("esim") && !String(v.simType).includes("physique") ? "esim_only" : "sim_and_esim");
           const simDef = AVAILABLE_SIM_TYPES.find(s => s.id === simKey);
-          const simLabel = simDef ? simDef.label : (simKey === "dual_sim_physical" ? "double sim physique" : simKey === "esim_only" ? "e-sim" : "1 e-sim+1 sim physique");
+          const simLabel = simDef ? simDef.label : (simKey === "dual_sim_physical" ? "double sim physique" : simKey === "esim_only" ? "e-sim" : "esim+sim physique");
           if (!simGroupMap.has(simKey)) {
             simGroupMap.set(simKey, { label: simLabel, caps: new Map() });
           }
@@ -2636,7 +2636,7 @@ export default function AdminPage() {
         setSimBlocks([
           {
             simId: "sim_and_esim",
-            simLabel: "1 e-sim+1 sim physique",
+            simLabel: "esim+sim physique",
             capacities: initialCaps,
           },
         ]);
@@ -2849,7 +2849,7 @@ export default function AdminPage() {
       setSimBlocks([
         {
           simId: "sim_and_esim",
-          simLabel: "1 e-sim+1 sim physique",
+          simLabel: "esim+sim physique",
           capacities: [
             {
               id: "cap-128",

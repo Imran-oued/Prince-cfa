@@ -538,8 +538,8 @@ export default function Home() {
   });
   const isInitialCartMount = useRef(true);
 
-  // 0. Hydratation instantanée (0ms) depuis le cache localStorage
-  // Dès le rafraîchissement de la page, affiche directement le catalogue réel du marchand sans flash d'anciens produits
+  // 0. Hydratation instantanée (0ms) depuis le cache localStorage + fusion des nouveautés du catalogue par défaut
+  // Évite tout délai ou disparition temporaire d'un nouveau produit (ex: iPhone Duo) avant la réponse de /api/products
   useEffect(() => {
     try {
       const savedProducts = localStorage.getItem("prince_cfa_products");
@@ -548,7 +548,11 @@ export default function Home() {
         if (Array.isArray(parsed) && parsed.length > 0) {
           const valid = parsed.filter((p: any) => p && p.id && p.name && typeof p.price === 'number');
           if (valid.length > 0) {
-            setLocalProducts(sanitizeCatalogProducts(valid));
+            const cachedIds = new Set(valid.map((p: any) => String(p.id)));
+            const missingDefaults = (defaultProducts as Product[]).filter(
+              dp => dp && dp.id && !cachedIds.has(String(dp.id)) && !EXCLUDED_PRODUCT_IDS.has(String(dp.id))
+            );
+            setLocalProducts(sanitizeCatalogProducts([...valid, ...missingDefaults]));
           }
         }
       }
