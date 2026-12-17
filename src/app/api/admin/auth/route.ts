@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { generateAdminToken, verifyAdminPassword, verifyAdminAuth, ADMIN_COOKIE_NAME } from "@/lib/auth";
+import { generateAdminToken, verifyAdminPasswordAsync, verifyAdminAuth, ADMIN_COOKIE_NAME } from "@/lib/auth";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 
 export async function POST(request: Request) {
@@ -31,7 +31,7 @@ export async function POST(request: Request) {
 
     const { password } = await request.json();
 
-    if (!password || !verifyAdminPassword(password)) {
+    if (!password || !(await verifyAdminPasswordAsync(password))) {
       return NextResponse.json(
         { 
           success: false, 

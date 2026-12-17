@@ -1,5 +1,6 @@
 import crypto from "crypto";
 import { ensureEnvLoaded } from "./envLoader.ts";
+import { getAdminPasswordHash } from "./firestore.js";
 
 // En production, interdiction formelle d'utiliser "admin" comme mot de passe par défaut
 function getAdminPassword(): string {
@@ -107,6 +108,94 @@ export function verifyAdminPassword(password: string): boolean {
     }
   }
   return timingSafeEqualString(password, getAdminPassword());
+}
+
+// Cache mémoire ultra-court (5s) pour éviter une lecture Firestore sur chaque tentative tout en restant instantané après mise à jour
+let cachedCustomPasswordHash: { hash: string | null; expiresAt: number } | null = null;
+const CUSTOM_PASSWORD_CACHE_TTL_MS = 5 * 1000;
+
+export function invalidateAdminPasswordCache(): void {
+  cachedCustomPasswordHash = null;
+}
+
+/**
+ * Hache un mot de passe administrateur avec scrypt + sel aléatoire de 16 octets.
+ * Format retourné : scrypt$<saltHex>$<derivedKeyHex>
+ */
+export function hashAdminPassword(plainPassword: string): string {
+  const salt = crypto.randomBytes(16).toString("hex");
+  const derivedKey = crypto.scryptSync(plainPassword, salt, 64).toString("hex");
+  return `scrypt$${salt}$${derivedKey}`;
+}
+
+/**
+ * Vérifie un mot de passe en clair face à un hash scrypt en temps constant.
+ */
+export function verifyScryptPasswordHash(plainPassword: string, storedHash: string): boolean {
+  if (!plainPassword || typeof plainPassword !== "string") return false;
+  if (!storedHash || typeof storedHash !== "string") return false;
+  const parts = storedHash.split("$");
+  if (parts.length !== 3 || parts[0] !== "scrypt") return false;
+  const [, salt, keyHex] = parts;
+  if (!salt || !keyHex) return false;
+  try {
+    const expectedBuf = Buffer.from(keyHex, "hex");
+    const derivedBuf = crypto.scryptSync(plainPassword, salt, expectedBuf.length);
+    if (derivedBuf.length !== expectedBuf.length) return false;
+    return crypto.timingSafeEqual(derivedBuf, expectedBuf);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Valide la robustesse d'un nouveau mot de passe administrateur.
+ */
+export function validateNewAdminPassword(newPassword: unknown): { valid: boolean; error?: string } {
+  if (typeof newPassword !== "string" || newPassword.trim().length === 0) {
+    return { valid: false, error: "Veuillez saisir un nouveau mot de passe." };
+  }
+  const trimmed = newPassword.trim();
+  if (trimmed.length < 8) {
+    return { valid: false, error: "Le nouveau mot de passe doit contenir au moins 8 caractères." };
+  }
+  if (trimmed.length > 128) {
+    return { valid: false, error: "Le mot de passe ne peut pas dépasser 128 caractères." };
+  }
+  const forbidden = new Set(["admin", "admin123", "password", "12345678", "00000000", "princecfa"]);
+  if (forbidden.has(trimmed.toLowerCase())) {
+    return { valid: false, error: "Ce mot de passe est trop facile à deviner. Choisissez un mot de passe plus robuste." };
+  }
+  return { valid: true };
+}
+
+/**
+ * Vérifie le mot de passe administrateur (priorité au mot de passe personnalisé stocké dans Firestore,
+ * avec repli automatique sur la variable d'environnement ADMIN_PASSWORD).
+ */
+export async function verifyAdminPasswordAsync(password: string): Promise<boolean> {
+  if (!password || typeof password !== "string") return false;
+
+  const now = Date.now();
+  let customHash: string | null = null;
+
+  if (cachedCustomPasswordHash && now < cachedCustomPasswordHash.expiresAt) {
+    customHash = cachedCustomPasswordHash.hash;
+  } else {
+    try {
+      const record = await getAdminPasswordHash();
+      customHash = record?.passwordHash ?? null;
+      cachedCustomPasswordHash = { hash: customHash, expiresAt: now + CUSTOM_PASSWORD_CACHE_TTL_MS };
+    } catch {
+      customHash = null;
+    }
+  }
+
+  if (customHash) {
+    return verifyScryptPasswordHash(password, customHash);
+  }
+
+  return verifyAdminPassword(password);
 }
 
 /**

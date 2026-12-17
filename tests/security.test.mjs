@@ -5,7 +5,10 @@ import {
   generateAdminToken, 
   validateAdminToken, 
   timingSafeEqualString, 
-  verifyAdminPassword 
+  verifyAdminPassword,
+  hashAdminPassword,
+  verifyScryptPasswordHash,
+  validateNewAdminPassword
 } from "../src/lib/auth.ts";
 import { checkRateLimit } from "../src/lib/rateLimit.ts";
 import { products } from "../src/data/products.js";
@@ -194,4 +197,24 @@ test("10. Active session check strictly requires Authorization Bearer token to p
   const validRes = checkSessionAuthHeader(`Bearer ${validToken}`);
   assert.equal(validRes.status, 200);
   assert.equal(validRes.authenticated, true, "Must accept request with valid session Bearer");
+});
+
+test("11. Admin password scrypt hashing uses unique salts and constant-time verification", () => {
+  const h1 = hashAdminPassword("EquipePrinceCFA#2026");
+  const h2 = hashAdminPassword("EquipePrinceCFA#2026");
+
+  assert.ok(h1.startsWith("scrypt$"), "Hash uses scrypt prefix");
+  assert.notEqual(h1, h2, "Each hash uses a unique random salt");
+  assert.equal(verifyScryptPasswordHash("EquipePrinceCFA#2026", h1), true);
+  assert.equal(verifyScryptPasswordHash("EquipePrinceCFA#2026", h2), true);
+  assert.equal(verifyScryptPasswordHash("MauvaisMotDePasse!", h1), false);
+  assert.equal(verifyScryptPasswordHash("EquipePrinceCFA#2026", "invalid-hash"), false);
+});
+
+test("12. New admin password validation rejects weak passwords and accepts strong ones", () => {
+  assert.equal(validateNewAdminPassword("").valid, false);
+  assert.equal(validateNewAdminPassword("1234567").valid, false);
+  assert.equal(validateNewAdminPassword("admin").valid, false);
+  assert.equal(validateNewAdminPassword("12345678").valid, false);
+  assert.equal(validateNewAdminPassword("PrinceCFA@2026!").valid, true);
 });

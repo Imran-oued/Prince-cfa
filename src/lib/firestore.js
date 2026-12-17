@@ -1349,3 +1349,140 @@ export async function removePushSubscription(endpoint) {
   memoryPushSubscriptions.delete(docId);
   return true;
 }
+
+// ---------------------------------------------------------------------------
+// SÉCURITÉ ADMIN — MOT DE PASSE PERSONNALISÉ (HACHÉ SCRYPT) DANS FIRESTORE
+// ---------------------------------------------------------------------------
+const SETTINGS_COLLECTION = "settings";
+const ADMIN_SECURITY_DOC_ID = "admin_security";
+let memoryAdminSecurity = null;
+
+/**
+ * Récupère le hash du mot de passe administrateur personnalisé stocké dans Firestore.
+ * Retourne null si aucun mot de passe personnalisé n'a été défini (repli sur ADMIN_PASSWORD).
+ * @returns {Promise<{ passwordHash: string, updatedAt?: string } | null>}
+ */
+export async function getAdminPasswordHash() {
+  const adminDb = getAdminFirestore();
+  if (adminDb) {
+    try {
+      const docSnap = await adminDb.collection(SETTINGS_COLLECTION).doc(ADMIN_SECURITY_DOC_ID).get();
+      if (docSnap.exists) {
+        const data = docSnap.data();
+        if (data && typeof data.passwordHash === "string" && data.passwordHash.length > 0) {
+          return {
+            passwordHash: data.passwordHash,
+            updatedAt: data.updatedAt || null,
+          };
+        }
+      }
+      return null;
+    } catch (error) {
+      console.warn("Erreur Admin Firestore lors de la lecture de admin_security:", error);
+      return null;
+    }
+  }
+
+  if (isFirebaseConfigured()) {
+    try {
+      const docRef = doc(db, SETTINGS_COLLECTION, ADMIN_SECURITY_DOC_ID);
+      const docSnap = await getDoc(docRef);
+      if (docSnap.exists()) {
+        const data = docSnap.data();
+        if (data && typeof data.passwordHash === "string" && data.passwordHash.length > 0) {
+          return {
+            passwordHash: data.passwordHash,
+            updatedAt: data.updatedAt || null,
+          };
+        }
+      }
+      return null;
+    } catch (error) {
+      console.warn("Erreur Firestore lors de la lecture de admin_security:", error);
+      if (isProduction()) return null;
+      return memoryAdminSecurity;
+    }
+  }
+
+  if (isProduction()) {
+    return null;
+  }
+
+  return memoryAdminSecurity;
+}
+
+/**
+ * Enregistre le hash scrypt du nouveau mot de passe administrateur dans Firestore.
+ * @param {string} passwordHash
+ * @returns {Promise<boolean>}
+ */
+export async function setAdminPasswordHash(passwordHash) {
+  if (!passwordHash || typeof passwordHash !== "string") return false;
+  const payload = {
+    passwordHash,
+    updatedAt: new Date().toISOString(),
+  };
+
+  const adminDb = getAdminFirestore();
+  if (adminDb) {
+    try {
+      await adminDb.collection(SETTINGS_COLLECTION).doc(ADMIN_SECURITY_DOC_ID).set(payload, { merge: true });
+      return true;
+    } catch (error) {
+      console.error("Erreur Admin Firestore lors de l'enregistrement du mot de passe admin:", error);
+      return false;
+    }
+  }
+
+  if (isFirebaseConfigured()) {
+    try {
+      const docRef = doc(db, SETTINGS_COLLECTION, ADMIN_SECURITY_DOC_ID);
+      await setDoc(docRef, payload, { merge: true });
+      return true;
+    } catch (error) {
+      console.error("Erreur Firestore lors de l'enregistrement du mot de passe admin:", error);
+      if (isProduction()) return false;
+      memoryAdminSecurity = payload;
+      return true;
+    }
+  }
+
+  if (isProduction()) {
+    return false;
+  }
+
+  memoryAdminSecurity = payload;
+  return true;
+}
+
+/**
+ * Supprime le mot de passe personnalisé pour revenir au mot de passe ADMIN_PASSWORD de l'environnement.
+ * @returns {Promise<boolean>}
+ */
+export async function clearAdminPasswordHash() {
+  memoryAdminSecurity = null;
+
+  const adminDb = getAdminFirestore();
+  if (adminDb) {
+    try {
+      await adminDb.collection(SETTINGS_COLLECTION).doc(ADMIN_SECURITY_DOC_ID).delete();
+      return true;
+    } catch (error) {
+      console.warn("Erreur Admin Firestore lors de la réinitialisation de admin_security:", error);
+      return false;
+    }
+  }
+
+  if (isFirebaseConfigured()) {
+    try {
+      const docRef = doc(db, SETTINGS_COLLECTION, ADMIN_SECURITY_DOC_ID);
+      await deleteDoc(docRef);
+      return true;
+    } catch (error) {
+      console.warn("Erreur Firestore lors de la réinitialisation de admin_security:", error);
+      return false;
+    }
+  }
+
+  return true;
+}

@@ -50,7 +50,9 @@ import {
   Plus,
   Bell,
   Volume2,
-  VolumeX
+  VolumeX,
+  KeyRound,
+  EyeOff
 } from "lucide-react";
 import { formatPrice } from "@/lib/formatPrice";
 import { 
@@ -345,6 +347,14 @@ export default function AdminPage() {
   const [isPushSubscribed, setIsPushSubscribed] = useState<boolean>(false);
   const [isSubscribingPush, setIsSubscribingPush] = useState<boolean>(false);
   const [showAlertSettings, setShowAlertSettings] = useState<boolean>(false);
+  const [showPasswordModal, setShowPasswordModal] = useState<boolean>(false);
+  const [currentPasswordInput, setCurrentPasswordInput] = useState<string>("");
+  const [newPasswordInput, setNewPasswordInput] = useState<string>("");
+  const [confirmPasswordInput, setConfirmPasswordInput] = useState<string>("");
+  const [showPasswordFields, setShowPasswordFields] = useState<boolean>(false);
+  const [isChangingPassword, setIsChangingPassword] = useState<boolean>(false);
+  const [passwordChangeError, setPasswordChangeError] = useState<string>("");
+  const [passwordChangeSuccess, setPasswordChangeSuccess] = useState<string>("");
   const knownOrderIdsRef = useRef<Set<string>>(new Set());
   const isInitialOrderLoadDoneRef = useRef<boolean>(false);
 
@@ -1511,6 +1521,66 @@ export default function AdminPage() {
     setPassword("");
     setOrdersList([]);
     setSelectedOrder(null);
+  };
+
+  const openPasswordModal = () => {
+    setCurrentPasswordInput("");
+    setNewPasswordInput("");
+    setConfirmPasswordInput("");
+    setPasswordChangeError("");
+    setPasswordChangeSuccess("");
+    setShowPasswordFields(false);
+    setShowPasswordModal(true);
+  };
+
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPasswordChangeError("");
+    setPasswordChangeSuccess("");
+
+    if (!currentPasswordInput) {
+      setPasswordChangeError("Veuillez saisir le mot de passe actuel.");
+      return;
+    }
+    if (newPasswordInput.trim().length < 8) {
+      setPasswordChangeError("Le nouveau mot de passe doit contenir au moins 8 caractères.");
+      return;
+    }
+    if (newPasswordInput.trim() !== confirmPasswordInput.trim()) {
+      setPasswordChangeError("La confirmation ne correspond pas au nouveau mot de passe.");
+      return;
+    }
+
+    setIsChangingPassword(true);
+    try {
+      const res = await fetch("/api/admin/password", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(adminToken ? { Authorization: `Bearer ${adminToken}` } : {}),
+        },
+        body: JSON.stringify({
+          currentPassword: currentPasswordInput,
+          newPassword: newPasswordInput,
+          confirmPassword: confirmPasswordInput,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) {
+        setPasswordChangeError(data.error || "Impossible de modifier le mot de passe.");
+        return;
+      }
+      setPasswordChangeSuccess(
+        "Mot de passe mis à jour ! Partagez-le en privé avec l'équipe Prince CFA."
+      );
+      setCurrentPasswordInput("");
+      setNewPasswordInput("");
+      setConfirmPasswordInput("");
+    } catch {
+      setPasswordChangeError("Erreur réseau lors de la mise à jour du mot de passe.");
+    } finally {
+      setIsChangingPassword(false);
+    }
   };
 
   // Déconnexion automatique de sécurité après 30 minutes d'inactivité
@@ -3034,6 +3104,20 @@ export default function AdminPage() {
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3">
+          {/* Bouton Changer le mot de passe (Équipe Admin) */}
+          <button
+            onClick={openPasswordModal}
+            className={`px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 border cursor-pointer ${
+              showPasswordModal
+                ? "bg-gold text-black border-yellow-500 shadow-sm"
+                : "bg-zinc-100 text-zinc-700 hover:text-zinc-900 hover:bg-zinc-200 border-zinc-200"
+            }`}
+            title="Modifier le mot de passe administrateur de l'équipe"
+          >
+            <KeyRound className="w-4 h-4 text-gold" aria-hidden="true" />
+            <span className="hidden sm:inline">Mot de passe</span>
+          </button>
+
           {/* Bouton discret Alertes & Notifications */}
           <button
             onClick={() => setShowAlertSettings(true)}
@@ -3069,6 +3153,142 @@ export default function AdminPage() {
           </button>
         </div>
       </nav>
+
+      {/* MODAL CHANGEMENT DE MOT DE PASSE ADMIN (z-[100]) */}
+      {showPasswordModal && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
+            onClick={() => setShowPasswordModal(false)}
+          />
+          <div className="relative w-full max-w-md p-6 rounded-3xl bg-white border border-zinc-200 shadow-2xl z-10 animate-in fade-in zoom-in-95 duration-200 text-zinc-900">
+            <div className="flex items-center justify-between pb-4 mb-4 border-b border-zinc-100">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-gold/15 flex items-center justify-center text-gold border border-gold/30">
+                  <KeyRound className="w-5 h-5 text-gold" />
+                </div>
+                <div>
+                  <h3 className="font-extrabold text-sm uppercase tracking-wider text-zinc-900">
+                    Mot de passe Admin
+                  </h3>
+                  <p className="text-xs text-zinc-500 font-medium">
+                    Accès partagé de l&apos;équipe Prince CFA
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={() => setShowPasswordModal(false)}
+                className="w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center text-zinc-500 hover:text-zinc-800 transition-colors cursor-pointer"
+                aria-label="Fermer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleChangePassword} className="space-y-4">
+              {passwordChangeError && (
+                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
+                  <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                  <span>{passwordChangeError}</span>
+                </div>
+              )}
+
+              {passwordChangeSuccess && (
+                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
+                  <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                  <span>{passwordChangeSuccess}</span>
+                </div>
+              )}
+
+              <div>
+                <label className="block text-xs font-bold text-zinc-700 mb-1.5">
+                  Mot de passe actuel
+                </label>
+                <input
+                  type={showPasswordFields ? "text" : "password"}
+                  value={currentPasswordInput}
+                  onChange={(e) => setCurrentPasswordInput(e.target.value)}
+                  placeholder="Entrez le mot de passe actuel"
+                  autoComplete="current-password"
+                  required
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 focus:outline-none focus:border-gold focus:bg-white transition-colors"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-zinc-700 mb-1.5">
+                  Nouveau mot de passe (8 caractères min.)
+                </label>
+                <input
+                  type={showPasswordFields ? "text" : "password"}
+                  value={newPasswordInput}
+                  onChange={(e) => setNewPasswordInput(e.target.value)}
+                  placeholder="Ex: PrinceCFA@2026!"
+                  autoComplete="new-password"
+                  minLength={8}
+                  required
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 focus:outline-none focus:border-gold focus:bg-white transition-colors"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-zinc-700 mb-1.5">
+                  Confirmer le nouveau mot de passe
+                </label>
+                <input
+                  type={showPasswordFields ? "text" : "password"}
+                  value={confirmPasswordInput}
+                  onChange={(e) => setConfirmPasswordInput(e.target.value)}
+                  placeholder="Répétez le nouveau mot de passe"
+                  autoComplete="new-password"
+                  minLength={8}
+                  required
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 focus:outline-none focus:border-gold focus:bg-white transition-colors"
+                />
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowPasswordFields((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-500 hover:text-zinc-800 cursor-pointer"
+              >
+                {showPasswordFields ? (
+                  <>
+                    <EyeOff className="w-3.5 h-3.5" />
+                    <span>Masquer les mots de passe</span>
+                  </>
+                ) : (
+                  <>
+                    <Eye className="w-3.5 h-3.5" />
+                    <span>Afficher les mots de passe</span>
+                  </>
+                )}
+              </button>
+
+              <div className="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 text-[11px] text-amber-900 leading-relaxed">
+                <strong>Info sécurité :</strong> Le nouveau mot de passe est chiffré dans la base sécurisée et s&apos;applique immédiatement à toute l&apos;équipe.
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowPasswordModal(false)}
+                  className="px-4 py-2.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-bold transition-colors cursor-pointer"
+                >
+                  Fermer
+                </button>
+                <button
+                  type="submit"
+                  disabled={isChangingPassword}
+                  className="px-5 py-2.5 rounded-xl bg-gold hover:bg-yellow-500 text-black text-xs font-black uppercase tracking-wide transition-all shadow-sm cursor-pointer disabled:opacity-60 active:scale-95"
+                >
+                  {isChangingPassword ? "Mise à jour..." : "Enregistrer"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {/* MODAL PARAMÈTRES DES NOTIFICATIONS & ALERTES (z-[100] garanti au-dessus de tout) */}
       {showAlertSettings && (
