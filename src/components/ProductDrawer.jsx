@@ -2,10 +2,11 @@
 
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { SHOP_CONFIG } from '@/config/shop';
-import { Star, HardDrive, Check, Zap, Laptop, ShoppingBag, ChevronDown, ChevronLeft, ShieldCheck } from 'lucide-react';
+import { Star, HardDrive, Check, Zap, Laptop, ShoppingBag, ChevronDown, ChevronLeft, ShieldCheck, Share2 } from 'lucide-react';
 import { getCategoryConfig, isStorageVariantCategory } from '@/config/categories';
 import { getProductImageBg, isAppleBrand } from '@/lib/productValidation';
 import { formatPrice } from '@/lib/formatPrice';
+import { getProductUrl } from '@/lib/seo';
 
 const SPEC_LABELS = {
   screen: 'Écran',
@@ -165,6 +166,31 @@ export default function ProductDrawer({
     return idx !== -1 && idx !== undefined ? idx : 0;
   });
   const [showAllSpecs, setShowAllSpecs] = useState(false);
+  const [copiedShare, setCopiedShare] = useState(false);
+
+  const handleShareProduct = async () => {
+    if (!currentProduct || typeof window === 'undefined') return;
+    const shareUrl = `${window.location.origin}${getProductUrl(currentProduct)}`;
+    const shareTitle = `${currentProduct.name} — Mall des iPhones`;
+    const priceLabel = formatPrice(currentProduct.salePrice || currentProduct.price || 0);
+    const shareText = `Découvrez ${currentProduct.name} à ${priceLabel} chez Mall des iPhones (Prince CFA Ouagadougou)`;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+        return;
+      } catch {
+        // Annulé par l'utilisateur ou non supporté -> fallback copie
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedShare(true);
+      setTimeout(() => setCopiedShare(false), 2000);
+    } catch {
+      // Fallback silencieux
+    }
+  };
 
   // Ajustement de l'état lors d'un changement de produit (pattern officiel React sans effet en cascade)
   if (product && product !== prevProduct) {
@@ -926,8 +952,22 @@ export default function ProductDrawer({
             <span>Retour</span>
           </button>
 
-          {/* Statut du stock positionné à droite */}
+          {/* Statut du stock + Bouton Partager positionnés à droite */}
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleShareProduct}
+              className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white hover:bg-zinc-50 text-zinc-700 hover:text-gold border border-[#E8E4DC] transition-all active:scale-95 cursor-pointer shadow-sm"
+              title={copiedShare ? "Lien copié !" : "Partager cet article"}
+              aria-label="Partager cet article"
+            >
+              {copiedShare ? (
+                <Check className="w-4 h-4 text-emerald-600" aria-hidden="true" />
+              ) : (
+                <Share2 className="w-4 h-4" aria-hidden="true" />
+              )}
+            </button>
+
             {isComingSoon ? (
               <span className="inline-flex items-center gap-1.5 text-xs text-amber-700 font-bold bg-amber-500/10 px-2.5 sm:px-3 py-1 rounded-full border border-amber-500/30">
                 <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
