@@ -2,21 +2,45 @@ import { getProducts as getFirestoreProducts, getOrders as getFirestoreOrders, g
 import { products as defaultProducts } from "../data/products.js";
 import { isAppleBrand } from "./productValidation.ts";
 
-// Cache mémoire serveur pour les produits du catalogue
+// Cache mémoire serveur partagé globalement entre toutes les routes Next.js (/api/products, /sitemap.xml, /produit/[slug])
 interface ProductsCacheEntry {
   data: any[];
   jsonString: string;
   etag: string;
   expiresAt: number;
+  source: "firestore" | "fallback";
 }
 
-let productsCache: ProductsCacheEntry | null = null;
-const PRODUCTS_TTL_MS = 30 * 1000; // 30 secondes pour une fraîcheur maximale (réactivité instantanée pour l'admin)
+interface GlobalProductsCacheState {
+  entry: ProductsCacheEntry | null;
+  lastGoodFirestoreEntry: ProductsCacheEntry | null;
+  inFlight: Promise<ProductsCacheEntry> | null;
+}
+
+const globalForCache = globalThis as unknown as {
+  __princeCfaProductsCache?: GlobalProductsCacheState;
+};
+
+if (!globalForCache.__princeCfaProductsCache) {
+  globalForCache.__princeCfaProductsCache = {
+    entry: null,
+    lastGoodFirestoreEntry: null,
+    inFlight: null,
+  };
+}
+
+const cacheState = globalForCache.__princeCfaProductsCache;
+const PRODUCTS_TTL_MS = 5 * 60 * 1000; // 5 minutes (invalidé instantanément à chaque modif admin)
+const FALLBACK_TTL_MS = 5 * 1000; // 5 secondes seulement en cas d'indisponibilité temporaire Firestore
 const PERMANENTLY_EXCLUDED_IDS = new Set(["pcfa-promo-vip-pack", "pcfa-se3", "pcfa-18"]);
 
-function buildCacheEntry(products: any[], ttlMs: number): ProductsCacheEntry {
+function buildCacheEntry(
+  products: any[],
+  ttlMs: number,
+  source: "firestore" | "fallback"
+): ProductsCacheEntry {
   const jsonString = JSON.stringify({ success: true, products });
-  // Générer un ETag déterministe et ultra-rapide basé sur la taille et le timestamp
+  // Générer un ETag déterministe et ultra-rapide basé sur la taille et le contenu
   let hash = 0;
   for (let i = 0; i < jsonString.length; i = i + 16) {
     hash = (hash << 5) - hash + jsonString.charCodeAt(i);
@@ -29,6 +53,7 @@ function buildCacheEntry(products: any[], ttlMs: number): ProductsCacheEntry {
     jsonString,
     etag,
     expiresAt: Date.now() + ttlMs,
+    source,
   };
 }
 
@@ -111,69 +136,94 @@ function sanitizeProductMedia(product: any): any {
 }
 
 /**
- * Charge ou rafraîchit l'entrée de cache des produits.
+ * Charge ou rafraîchit l'entrée de cache des produits (avec déduplication des requêtes simultanées).
  */
 async function loadProductsCacheEntry(): Promise<ProductsCacheEntry> {
   const now = Date.now();
-  if (productsCache && now < productsCache.expiresAt) {
-    return productsCache;
+  if (cacheState.entry && now < cacheState.entry.expiresAt) {
+    return cacheState.entry;
   }
 
-  let deletedSet: Set<string> = new Set();
-  try {
-    const [cloudProducts, deletedIds] = await Promise.all([
-      getFirestoreProducts().catch(() => null),
-      getDeletedProductIds().catch(() => new Set<string>())
-    ]);
+  if (cacheState.inFlight) {
+    return cacheState.inFlight;
+  }
 
-    deletedSet = deletedIds instanceof Set ? deletedIds : new Set<string>();
+  cacheState.inFlight = (async () => {
+    let deletedSet: Set<string> = new Set();
+    try {
+      const [cloudProducts, deletedIds] = await Promise.all([
+        getFirestoreProducts().catch(() => null),
+        getDeletedProductIds().catch(() => new Set<string>())
+      ]);
 
-    if (cloudProducts && Array.isArray(cloudProducts)) {
-      // 1. Exclure tout produit cloud qui aurait été marqué supprimé ou exclu définitivement
-      const activeCloud = cloudProducts.filter(
-        (p: any) => !deletedSet.has(String(p.id)) && !p.isDeleted && !PERMANENTLY_EXCLUDED_IDS.has(String(p.id))
-      );
+      deletedSet = deletedIds instanceof Set ? deletedIds : new Set<string>();
 
-      // 2. Fusionner avec les produits par défaut non présents ET non supprimés
-      const existingIds = new Set(cloudProducts.map((p: any) => String(p.id)));
-      const missingDefaults = (defaultProducts as any[]).filter(
-        dp => !existingIds.has(String(dp.id)) && !deletedSet.has(String(dp.id)) && !PERMANENTLY_EXCLUDED_IDS.has(String(dp.id))
-      );
-      const combined = [...activeCloud, ...missingDefaults]
-        .map(sanitizeProductMedia)
-        .filter(Boolean);
+      if (cloudProducts && Array.isArray(cloudProducts)) {
+        // 1. Exclure tout produit cloud qui aurait été marqué supprimé ou exclu définitivement
+        const activeCloud = cloudProducts.filter(
+          (p: any) => !deletedSet.has(String(p.id)) && !p.isDeleted && !PERMANENTLY_EXCLUDED_IDS.has(String(p.id))
+        );
 
-      // Déduplication stricte par ID pour garantir l'absence totale de doublons
-      const uniqueMap = new Map();
-      for (const p of combined) {
-        const idKey = String(p.id);
-        if (!uniqueMap.has(idKey)) {
-          uniqueMap.set(idKey, p);
+        // 2. Fusionner avec les produits par défaut non présents ET non supprimés
+        const existingIds = new Set(cloudProducts.map((p: any) => String(p.id)));
+        const missingDefaults = (defaultProducts as any[]).filter(
+          dp => !existingIds.has(String(dp.id)) && !deletedSet.has(String(dp.id)) && !PERMANENTLY_EXCLUDED_IDS.has(String(dp.id))
+        );
+        const combined = [...activeCloud, ...missingDefaults]
+          .map(sanitizeProductMedia)
+          .filter(Boolean);
+
+        // Déduplication stricte par ID pour garantir l'absence totale de doublons
+        const uniqueMap = new Map();
+        for (const p of combined) {
+          const idKey = String(p.id);
+          if (!uniqueMap.has(idKey)) {
+            uniqueMap.set(idKey, p);
+          }
         }
+        const deduplicated = Array.from(uniqueMap.values());
+
+        const freshEntry = buildCacheEntry(deduplicated, PRODUCTS_TTL_MS, "firestore");
+        cacheState.entry = freshEntry;
+        cacheState.lastGoodFirestoreEntry = freshEntry;
+        return freshEntry;
       }
-      const deduplicated = Array.from(uniqueMap.values());
-
-      productsCache = buildCacheEntry(deduplicated, PRODUCTS_TTL_MS);
-      return productsCache;
+    } catch (error) {
+      console.warn("[serverCache] Impossible de charger Firestore, utilisation du cache de secours:", error);
     }
-  } catch (error) {
-    console.warn("[serverCache] Impossible de charger Firestore, utilisation du catalogue par défaut:", error);
-  }
 
-  // Fallback si Firestore indisponible ou vide : exclure systématiquement les produits supprimés
+    // Si Firestore a un incident passager mais qu'on a déjà une bonne copie en mémoire, la conserver
+    if (cacheState.lastGoodFirestoreEntry) {
+      const staleSafe: ProductsCacheEntry = {
+        ...cacheState.lastGoodFirestoreEntry,
+        expiresAt: Date.now() + FALLBACK_TTL_MS,
+      };
+      cacheState.entry = staleSafe;
+      return staleSafe;
+    }
+
+    // Fallback si Firestore indisponible au démarrage : exclure systématiquement les produits supprimés
+    try {
+      if (deletedSet.size === 0) {
+        const ids = await getDeletedProductIds().catch(() => new Set<string>());
+        deletedSet = ids instanceof Set ? ids : new Set<string>();
+      }
+    } catch {}
+
+    const fallback = (defaultProducts as any[])
+      .filter(dp => !deletedSet.has(String(dp.id)) && !PERMANENTLY_EXCLUDED_IDS.has(String(dp.id)))
+      .map(sanitizeProductMedia)
+      .filter(Boolean);
+    const fallbackEntry = buildCacheEntry(fallback, FALLBACK_TTL_MS, "fallback");
+    cacheState.entry = fallbackEntry;
+    return fallbackEntry;
+  })();
+
   try {
-    if (deletedSet.size === 0) {
-      const ids = await getDeletedProductIds().catch(() => new Set<string>());
-      deletedSet = ids instanceof Set ? ids : new Set<string>();
-    }
-  } catch {}
-
-  const fallback = (defaultProducts as any[])
-    .filter(dp => !deletedSet.has(String(dp.id)) && !PERMANENTLY_EXCLUDED_IDS.has(String(dp.id)))
-    .map(sanitizeProductMedia)
-    .filter(Boolean);
-  productsCache = buildCacheEntry(fallback, 60 * 1000);
-  return productsCache;
+    return await cacheState.inFlight;
+  } finally {
+    cacheState.inFlight = null;
+  }
 }
 
 /**
@@ -188,12 +238,13 @@ export async function getCachedProducts(): Promise<any[]> {
  * Récupère directement le JSON pré-sérialisé et l'ETag en mémoire vive.
  * Élimine à 100% le goulot d'étranglement de JSON.stringify() sous 1 000 connexions concurrentes.
  */
-export async function getCachedProductsJson(): Promise<{ data: any[]; jsonString: string; etag: string }> {
+export async function getCachedProductsJson(): Promise<{ data: any[]; jsonString: string; etag: string; source: "firestore" | "fallback" }> {
   const entry = await loadProductsCacheEntry();
   return {
     data: entry.data,
     jsonString: entry.jsonString,
     etag: entry.etag,
+    source: entry.source,
   };
 }
 
@@ -201,7 +252,7 @@ export async function getCachedProductsJson(): Promise<{ data: any[]; jsonString
  * Invalide immédiatement le cache des produits (ex: lors d'un ajout / modification admin).
  */
 export function invalidateProductsCache(): void {
-  productsCache = null;
+  cacheState.entry = null;
 }
 
 // Cache mémoire serveur pour la liste des commandes (utilisé pour les recherches de suivi)
