@@ -518,7 +518,7 @@ function ProductCardItem({
                     }}
                     className={`w-4 h-4 sm:w-5 sm:h-5 rounded-full transition-all relative flex items-center justify-center flex-shrink-0 cursor-pointer ${
                       isCurrent 
-                        ? 'ring-2 ring-gold ring-offset-2 ring-offset-white scale-110 shadow-sm' 
+                        ? 'ring-2 ring-zinc-300 ring-offset-2 ring-offset-white scale-110 shadow-sm' 
                         : 'border border-[#E8E4DC] opacity-80 hover:opacity-100 hover:scale-105'
                     }`}
                     style={{ backgroundColor: bgHex }}
@@ -1178,7 +1178,7 @@ export default function Home() {
                       isSelected
                         ? isPromo
                           ? 'bg-gradient-to-r from-red-600 via-rose-500 to-amber-500 text-white font-bold shadow-md border border-red-400/60 scale-[1.02]'
-                          : 'bg-gradient-to-r from-gold via-amber-400 to-yellow-500 text-black font-bold shadow-md border border-yellow-400 scale-[1.02]'
+                          : 'bg-zinc-200 text-zinc-900 font-bold shadow-sm border border-zinc-300 scale-[1.02]'
                         : isPromo
                           ? 'bg-red-50 hover:bg-red-100 text-red-600 hover:text-red-700 border border-red-200 hover:border-red-300 shadow-sm'
                           : 'bg-white hover:bg-zinc-50 text-zinc-700 hover:text-gold border border-[#E8E4DC] hover:border-gold/40 shadow-sm backdrop-blur-sm'
@@ -1225,8 +1225,8 @@ export default function Home() {
                   onClick={() => setSelectedBrand('all')}
                   className={`shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 active:scale-95 cursor-pointer ${
                     selectedBrand === 'all'
-                      ? "bg-gradient-to-r from-gold to-yellow-600 text-black font-extrabold shadow-sm scale-105"
-                      : "bg-white text-zinc-700 border border-[#E8E4DC] hover:border-gold/50 hover:text-gold shadow-sm"
+                      ? "bg-zinc-200 text-zinc-900 font-extrabold border border-zinc-300 shadow-sm scale-105"
+                      : "bg-white text-zinc-700 border border-[#E8E4DC] hover:border-zinc-300 hover:text-zinc-900 shadow-sm"
                   }`}
                 >
                   Toutes les marques
@@ -1238,8 +1238,8 @@ export default function Home() {
                     onClick={() => setSelectedBrand(brand)}
                     className={`shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 active:scale-95 cursor-pointer ${
                       selectedBrand === brand
-                        ? "bg-gradient-to-r from-gold to-yellow-600 text-black font-extrabold shadow-sm scale-105"
-                        : "bg-white text-zinc-700 border border-[#E8E4DC] hover:border-gold/50 hover:text-gold shadow-sm"
+                        ? "bg-zinc-200 text-zinc-900 font-extrabold border border-zinc-300 shadow-sm scale-105"
+                        : "bg-white text-zinc-700 border border-[#E8E4DC] hover:border-zinc-300 hover:text-zinc-900 shadow-sm"
                     }`}
                   >
                     {brand}

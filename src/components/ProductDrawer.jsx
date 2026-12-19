@@ -1350,8 +1350,8 @@ export default function ProductDrawer({
                       >
                         <div className={`relative w-14 h-14 rounded-full ${imgBg.isBlack ? 'bg-black' : 'bg-[#F7F6F3]'} p-1.5 flex items-center justify-center overflow-hidden transition-all ${
                           isSelected
-                            ? 'ring-2 ring-gold ring-offset-2 ring-offset-white'
-                            : 'ring-1 ring-[#E8E4DC] group-hover:ring-gold/50'
+                            ? 'ring-2 ring-zinc-300 ring-offset-2 ring-offset-white'
+                            : 'ring-1 ring-[#E8E4DC] group-hover:ring-zinc-300'
                         }`}>
                           {variantImg?.length > 4 ? (
                             <img
