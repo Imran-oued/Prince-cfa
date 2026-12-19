@@ -952,8 +952,22 @@ export default function ProductDrawer({
             <span>Retour</span>
           </button>
 
-          {/* Statut du stock positionné à droite */}
+          {/* Statut du stock + Bouton Partager positionnés à droite */}
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleShareProduct}
+              className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white hover:bg-zinc-50 text-zinc-700 hover:text-gold border border-[#E8E4DC] transition-all active:scale-95 cursor-pointer shadow-sm"
+              title={copiedShare ? "Lien copié !" : "Partager cet article"}
+              aria-label="Partager cet article"
+            >
+              {copiedShare ? (
+                <Check className="w-4 h-4 text-emerald-600" aria-hidden="true" />
+              ) : (
+                <Share className="w-4 h-4" strokeWidth={1.9} aria-hidden="true" />
+              )}
+            </button>
+
             {isComingSoon ? (
               <span className="inline-flex items-center gap-1.5 text-xs text-amber-700 font-bold bg-amber-500/10 px-2.5 sm:px-3 py-1 rounded-full border border-amber-500/30">
                 <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
@@ -1022,43 +1036,27 @@ export default function ProductDrawer({
               </div>
             </div>
 
-            {/* Barre sous la photo style Amazon : points centrés + icône Partager à droite */}
-            <div className="relative flex items-center justify-center min-h-[40px] px-5 py-2.5 bg-white">
-              {productImages.length > 1 && (
-                <div className="flex items-center justify-center gap-2">
-                  {productImages.map((_, dotIdx) => {
-                    const isActive = dotIdx === activeImageIndex;
-                    return (
-                      <button
-                        key={dotIdx}
-                        type="button"
-                        onClick={() => handleSelectImage(dotIdx)}
-                        className={`rounded-full transition-all duration-300 cursor-pointer ${
-                          isActive
-                            ? 'w-4 h-2 bg-gold scale-105 shadow-[0_0_8px_rgba(212,175,55,0.8)]'
-                            : 'w-2 h-2 bg-zinc-300 hover:bg-zinc-400'
-                        }`}
-                        aria-label={`Photo ${dotIdx + 1}`}
-                      />
-                    );
-                  })}
-                </div>
-              )}
-
-              <button
-                type="button"
-                onClick={handleShareProduct}
-                className="absolute right-4 sm:right-6 inline-flex items-center gap-1 p-1.5 text-zinc-900 hover:text-gold transition-colors active:scale-95 cursor-pointer"
-                title={copiedShare ? "Lien copié !" : "Partager cet article"}
-                aria-label="Partager cet article"
-              >
-                {copiedShare ? (
-                  <Check className="w-5 h-5 text-emerald-600" aria-hidden="true" />
-                ) : (
-                  <Share className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" />
-                )}
-              </button>
-            </div>
+            {/* Points indicateurs de pagination avec transition dynamique */}
+            {productImages.length > 1 && (
+              <div className="flex items-center justify-center gap-2 py-2.5 bg-white">
+                {productImages.map((_, dotIdx) => {
+                  const isActive = dotIdx === activeImageIndex;
+                  return (
+                    <button
+                      key={dotIdx}
+                      type="button"
+                      onClick={() => handleSelectImage(dotIdx)}
+                      className={`rounded-full transition-all duration-300 cursor-pointer ${
+                        isActive
+                          ? 'w-4 h-2 bg-gold scale-105 shadow-[0_0_8px_rgba(212,175,55,0.8)]'
+                          : 'w-2 h-2 bg-zinc-300 hover:bg-zinc-400'
+                      }`}
+                      aria-label={`Photo ${dotIdx + 1}`}
+                    />
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {/* En-tête du produit (Titre, Note & Prix) */}
