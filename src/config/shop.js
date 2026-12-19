@@ -24,8 +24,8 @@ export const SHOP_CONFIG = {
   },
 
   // Liens Google Maps & Itinéraire
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Koulouba,+Ouagadougou,+Burkina+Faso",
-  directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Koulouba,+Ouagadougou,+Burkina+Faso",
+  mapsUrl: "https://maps.app.goo.gl/3h2BBxk1ePHaCxKm6?g_st=ic",
+  directionsUrl: "https://maps.app.goo.gl/3h2BBxk1ePHaCxKm6?g_st=ic",
   currency: "FCFA",
   
   // Frais de livraison standard (en FCFA)
