@@ -2,11 +2,12 @@
 
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { SHOP_CONFIG } from '@/config/shop';
-import { Star, HardDrive, Check, Zap, Laptop, ShoppingBag, ChevronDown, ChevronLeft, ShieldCheck, Share } from 'lucide-react';
+import { Star, HardDrive, Check, Zap, Laptop, ShoppingBag, ChevronDown, ChevronLeft, ShieldCheck, Share, ZoomIn } from 'lucide-react';
 import { getCategoryConfig, isStorageVariantCategory } from '@/config/categories';
 import { getProductImageBg, isAppleBrand } from '@/lib/productValidation';
 import { formatPrice } from '@/lib/formatPrice';
 import { getProductUrl } from '@/lib/seo';
+import ImageZoomModal from './ImageZoomModal';
 
 const SPEC_LABELS = {
   screen: 'Écran',
@@ -167,6 +168,7 @@ export default function ProductDrawer({
   });
   const [showAllSpecs, setShowAllSpecs] = useState(false);
   const [copiedShare, setCopiedShare] = useState(false);
+  const [isZoomOpen, setIsZoomOpen] = useState(false);
 
   const handleShareProduct = async () => {
     if (!currentProduct || typeof window === 'undefined') return;
@@ -988,12 +990,17 @@ export default function ProductDrawer({
           
           {/* Galerie Photo Plein Cadre Style Amazon (Sans rectangle ni bordure) */}
           <div className="-mx-6 -mt-6 border-b border-[#E8E4DC] bg-[#F7F6F3]">
-            {/* Zone photo bord à bord avec glissement tactile au doigt */}
+            {/* Zone photo bord à bord avec glissement tactile au doigt + clic pour zoomer */}
             <div 
-              className={`relative w-full h-80 sm:h-96 md:h-[420px] ${currentImgBg.isBlack ? 'bg-black' : 'bg-[#F7F6F3]'} overflow-hidden select-none touch-pan-y flex items-center justify-center cursor-grab active:cursor-grabbing`}
+              className={`relative w-full h-80 sm:h-96 md:h-[420px] ${currentImgBg.isBlack ? 'bg-black' : 'bg-[#F7F6F3]'} overflow-hidden select-none touch-pan-y flex items-center justify-center cursor-zoom-in`}
               onTouchStart={handleTouchStart}
               onTouchMove={handleTouchMove}
               onTouchEnd={handleTouchEnd}
+              onClick={() => {
+                if (Math.abs(dragOffset) < 6) {
+                  setIsZoomOpen(true);
+                }
+              }}
             >
               {/* Slider des photos avec glissement interactif en temps réel et effet de profondeur */}
               <div 
@@ -1034,6 +1041,24 @@ export default function ProductDrawer({
                   );
                 })}
               </div>
+
+              {/* Icône discrète indiquant que la photo est zoomable */}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setIsZoomOpen(true);
+                }}
+                className={`absolute bottom-3 right-3 z-10 w-8 h-8 rounded-full flex items-center justify-center shadow-sm transition-all active:scale-95 cursor-pointer ${
+                  currentImgBg.isBlack
+                    ? 'bg-white/15 hover:bg-white/25 text-white border border-white/20'
+                    : 'bg-white/90 hover:bg-white text-zinc-700 hover:text-gold border border-[#E8E4DC]'
+                }`}
+                title="Agrandir / Zoomer la photo"
+                aria-label="Agrandir la photo"
+              >
+                <ZoomIn className="w-4 h-4" aria-hidden="true" />
+              </button>
             </div>
 
             {/* Points indicateurs de pagination avec transition dynamique */}
@@ -1612,6 +1637,16 @@ export default function ProductDrawer({
 
         </div>
       </aside>
+
+      {/* Visionneuse Plein Écran Zoomable (Pinch, Double-Tap, Molette, Boutons +/-) */}
+      <ImageZoomModal
+        isOpen={isZoomOpen}
+        onClose={() => setIsZoomOpen(false)}
+        images={productImages}
+        initialIndex={activeImageIndex}
+        productName={currentProduct.name}
+        isDarkBg={currentImgBg.isBlack}
+      />
     </>
   );
 }

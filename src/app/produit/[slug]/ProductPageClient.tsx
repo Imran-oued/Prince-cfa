@@ -11,8 +11,10 @@ import {
   Store,
   ShoppingBag,
   HardDrive,
+  ZoomIn,
 } from "lucide-react";
 import CartDrawer from "@/components/CartDrawer";
+import ImageZoomModal from "@/components/ImageZoomModal";
 import { formatPrice } from "@/lib/formatPrice";
 import { getProductUrl } from "@/lib/seo";
 import { isAppleBrand } from "@/lib/productValidation";
@@ -101,6 +103,7 @@ export default function ProductPageClient({
   }, [product]);
 
   const [activeImageIdx, setActiveImageIdx] = useState(0);
+  const [isZoomOpen, setIsZoomOpen] = useState(false);
   const [selectedColor, setSelectedColor] = useState<string>(colors[0] || "");
   const [selectedStorage, setSelectedStorage] = useState<string>(
     storageOptions[0]?.capacity || ""
@@ -316,12 +319,27 @@ export default function ProductPageClient({
         <div className="bg-white border border-[#E8E4DC] rounded-3xl shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-2">
           {/* Galerie d'images */}
           <div className="p-6 sm:p-10 bg-white flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-r border-[#E8E4DC]">
-            <div className="w-full max-w-md aspect-square flex items-center justify-center">
+            <div
+              onClick={() => setIsZoomOpen(true)}
+              className="relative w-full max-w-md aspect-square flex items-center justify-center cursor-zoom-in group"
+              title="Cliquer pour zoomer"
+            >
               <img
                 src={images[activeImageIdx]}
                 alt={`${product.name} - Mall des iPhones Ouagadougou`}
-                className="max-w-full max-h-full object-contain"
+                className="max-w-full max-h-full object-contain transition-transform duration-200 group-hover:scale-[1.02]"
               />
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setIsZoomOpen(true);
+                }}
+                className="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-zinc-700 hover:text-gold border border-[#E8E4DC] shadow-sm flex items-center justify-center cursor-pointer"
+                aria-label="Zoomer la photo"
+              >
+                <ZoomIn className="w-4 h-4" />
+              </button>
             </div>
 
             {images.length > 1 && (
@@ -567,6 +585,14 @@ export default function ProductPageClient({
         removeItem={removeItem}
         onClearCart={() => setCartItems([])}
         onViewProduct={() => setIsCartOpen(false)}
+      />
+
+      <ImageZoomModal
+        isOpen={isZoomOpen}
+        onClose={() => setIsZoomOpen(false)}
+        images={images}
+        initialIndex={activeImageIdx}
+        productName={product.name}
       />
     </div>
   );
