@@ -491,8 +491,8 @@ function ProductCardItem({
             <span>Livraison Express</span>
           </span>
           <span className="text-zinc-300">•</span>
-          <span className="text-gold font-semibold flex items-center gap-1">
-            <Store className="w-3.5 h-3.5 text-gold flex-shrink-0" aria-hidden="true" />
+          <span className="text-zinc-900 font-semibold flex items-center gap-1">
+            <Store className="w-3.5 h-3.5 text-zinc-900 flex-shrink-0" aria-hidden="true" />
             <span>Retrait en Boutique</span>
           </span>
         </p>

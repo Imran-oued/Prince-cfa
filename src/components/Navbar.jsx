@@ -285,7 +285,7 @@ export default function Navbar({
             {/* Bouton Hamburger Menu (Slide-over latéral) */}
             <button
               onClick={() => setIsMenuOpen(true)}
-              className="p-2.5 sm:p-3 rounded-full border border-[#E8E4DC] bg-white hover:bg-gold/15 hover:border-gold hover:shadow-[0_0_15px_rgba(212,175,55,0.2)] active:scale-95 text-gold transition-all duration-300 flex items-center justify-center flex-shrink-0 group cursor-pointer shadow-sm"
+              className="p-2.5 sm:p-3 rounded-full border border-[#E8E4DC] bg-white hover:bg-zinc-100 hover:border-zinc-300 active:scale-95 text-zinc-900 transition-all duration-300 flex items-center justify-center flex-shrink-0 group cursor-pointer shadow-sm"
               title="Ouvrir le menu de navigation"
               aria-label="Menu"
             >
