@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Outfit, Geist_Mono } from "next/font/google";
+import { getSiteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -12,9 +13,44 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
-  title: "Prince CFA | Boutique Haut de Gamme",
-  description: "Découvrez notre collection exclusive de téléphones, ordinateurs et high-tech à Ouagadougou.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Mall des iPhones — Prince CFA | Boutique High-Tech à Ouagadougou",
+    template: "%s",
+  },
+  description:
+    "Découvrez Mall des iPhones (Prince CFA) à Ouagadougou : iPhone Duo, iPhone 18 Pro Max, iPhone 17 Pro Max, MacBook, iPad et accessoires authentiques au meilleur prix en FCFA.",
+  keywords: [
+    "Mall des iPhones",
+    "Prince CFA",
+    "iPhone Ouagadougou",
+    "iPhone Burkina Faso",
+    "acheter iPhone Ouagadougou",
+    "iPhone Duo",
+    "iPhone 18 Pro Max",
+    "iPhone 17 Pro Max",
+    "boutique Apple Ouagadougou",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    url: siteUrl,
+    siteName: "Mall des iPhones - Prince CFA",
+    title: "Mall des iPhones — Prince CFA | Boutique High-Tech à Ouagadougou",
+    description:
+      "Smartphones Apple, ordinateurs et accessoires authentiques à Ouagadougou (Koulouba). Paiement Orange Money, Wave ou retrait en boutique.",
+    images: [{ url: "/icon-512.png", alt: "Mall des iPhones - Prince CFA" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mall des iPhones — Prince CFA | Ouagadougou",
+    description:
+      "iPhone authentiques, ordinateurs et high-tech au meilleur prix en FCFA à Ouagadougou.",
+    images: ["/icon-512.png"],
+  },
   manifest: "/manifest.json",
   icons: {
     icon: [

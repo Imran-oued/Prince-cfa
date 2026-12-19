@@ -8,6 +8,7 @@ import CartDrawer from "@/components/CartDrawer";
 import ProductDrawer from "@/components/ProductDrawer";
 import { getProductImageBg, isAppleBrand } from "@/lib/productValidation";
 import { formatPrice } from "@/lib/formatPrice";
+import { getProductUrl } from "@/lib/seo";
 import { SHOP_CONFIG } from "@/config/shop";
 import { 
   Truck, 
@@ -440,9 +441,19 @@ function ProductCardItem({
 
       {/* 2. Colonne DROITE : Caractéristiques & Infos Style Amazon à côté de l'image */}
       <div className="flex-1 min-w-0 flex flex-col justify-center text-left py-3.5 pl-3.5 pr-3 sm:py-5 sm:px-5 overflow-hidden">
-        {/* Titre Produit - Style Amazon */}
+        {/* Titre Produit - Style Amazon (lien indexable par Google vers la fiche dédiée) */}
         <h3 className="text-sm sm:text-base font-bold text-zinc-900 line-clamp-2 group-hover:text-gold transition-colors leading-snug tracking-tight text-left">
-          {product.name}
+          <a
+            href={getProductUrl(product)}
+            onClick={(e) => {
+              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                e.preventDefault();
+              }
+            }}
+            className="focus:outline-none"
+          >
+            {product.name}
+          </a>
         </h3>
 
         {/* Sous-titre / Spécifications courtes - Style Amazon */}
