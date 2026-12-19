@@ -1072,10 +1072,10 @@ export default function Home() {
                   target.scrollIntoView({ behavior: 'smooth' });
                 }
               }}
-              className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-gold via-yellow-500 to-yellow-600 text-black font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-md hover:brightness-105 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer group"
+              className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-white hover:bg-gold/10 text-zinc-900 hover:text-gold border border-[#E8E4DC] hover:border-gold/50 font-bold text-xs sm:text-sm tracking-wider uppercase backdrop-blur-md hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer group shadow-sm"
             >
               <span>Découvrir nos produits</span>
-              <ArrowDown className="w-4 h-4 text-black group-hover:translate-y-1 transition-transform" />
+              <ArrowDown className="w-4 h-4 text-gold group-hover:translate-y-1 transition-transform" />
             </a>
 
             <a
