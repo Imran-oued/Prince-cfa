@@ -154,8 +154,8 @@ export default function MenuDrawer({
         {/* Header du Menu Slide-Over */}
         <div className="flex items-center justify-between px-6 py-5 border-b border-[#E8E4DC] bg-white/95 backdrop-blur-md relative z-20">
           <div className="flex items-center gap-3">
-            <span className="text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-gold via-yellow-600 to-amber-700 tracking-wider">
-              PRINCE CFA
+            <span id="menu-drawer-title" className="text-xl font-black text-zinc-900 tracking-wider">
+              MALL DES IPHONES
             </span>
           </div>
 
