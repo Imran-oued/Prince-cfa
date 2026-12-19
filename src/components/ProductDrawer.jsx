@@ -2,12 +2,11 @@
 
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { SHOP_CONFIG } from '@/config/shop';
-import { Star, HardDrive, Check, Zap, Laptop, ShoppingBag, ChevronDown, ChevronLeft, ShieldCheck, Share, ZoomIn } from 'lucide-react';
+import { Star, HardDrive, Check, Zap, Laptop, ShoppingBag, ChevronDown, ChevronLeft, ShieldCheck, Share } from 'lucide-react';
 import { getCategoryConfig, isStorageVariantCategory } from '@/config/categories';
 import { getProductImageBg, isAppleBrand } from '@/lib/productValidation';
 import { formatPrice } from '@/lib/formatPrice';
 import { getProductUrl } from '@/lib/seo';
-import ImageZoomModal from './ImageZoomModal';
 
 const SPEC_LABELS = {
   screen: 'Écran',
@@ -168,7 +167,6 @@ export default function ProductDrawer({
   });
   const [showAllSpecs, setShowAllSpecs] = useState(false);
   const [copiedShare, setCopiedShare] = useState(false);
-  const [isZoomOpen, setIsZoomOpen] = useState(false);
 
   const handleShareProduct = async () => {
     if (!currentProduct || typeof window === 'undefined') return;
@@ -318,14 +316,85 @@ export default function ProductDrawer({
     return ['https://placehold.co/600x600/121216/d4af37?text=PRINCE+CFA'];
   }, [currentProduct]);
 
-  // Gestion interactive du glissement au doigt en temps réel avec effet ressort (Spring Physics)
+  // Gestion interactive du glissement au doigt (1 doigt) + zoom direct à 2 doigts (pinch-to-zoom style Amazon)
   const [touchStartX, setTouchStartX] = useState(0);
   const [touchStartY, setTouchStartY] = useState(0);
   const [dragOffset, setDragOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
 
+  // État du zoom direct à 2 doigts (pinch-to-zoom inline sans popup)
+  const galleryRef = useRef(null);
+  const pinchStateRef = useRef({ active: false, startDist: 0, startMidX: 0, startMidY: 0 });
+  const [isPinching, setIsPinching] = useState(false);
+  const [pinchScale, setPinchScale] = useState(1);
+  const [pinchOffset, setPinchOffset] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const el = galleryRef.current;
+    if (!el) return;
+
+    const getTouchDist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    const getTouchMid = (t) => ({
+      x: (t[0].clientX + t[1].clientX) / 2,
+      y: (t[0].clientY + t[1].clientY) / 2,
+    });
+
+    const onNativeTouchStart = (e) => {
+      if (e.touches.length === 2) {
+        const dist = getTouchDist(e.touches);
+        const mid = getTouchMid(e.touches);
+        pinchStateRef.current = {
+          active: true,
+          startDist: dist || 1,
+          startMidX: mid.x,
+          startMidY: mid.y,
+        };
+        setIsDragging(false);
+        setDragOffset(0);
+        setIsPinching(true);
+      }
+    };
+
+    const onNativeTouchMove = (e) => {
+      if (e.touches.length === 2 && pinchStateRef.current.active) {
+        // Bloquer le zoom natif du navigateur pour zoomer uniquement la photo produit
+        e.preventDefault();
+        e.stopPropagation();
+        const dist = getTouchDist(e.touches);
+        const mid = getTouchMid(e.touches);
+        const nextScale = Math.min(3.5, Math.max(1, dist / pinchStateRef.current.startDist));
+        setPinchScale(nextScale);
+        setPinchOffset({
+          x: mid.x - pinchStateRef.current.startMidX,
+          y: mid.y - pinchStateRef.current.startMidY,
+        });
+      }
+    };
+
+    const onNativeTouchEnd = (e) => {
+      if (pinchStateRef.current.active && e.touches.length < 2) {
+        pinchStateRef.current.active = false;
+        setIsPinching(false);
+        setPinchScale(1);
+        setPinchOffset({ x: 0, y: 0 });
+      }
+    };
+
+    el.addEventListener('touchstart', onNativeTouchStart, { passive: true });
+    el.addEventListener('touchmove', onNativeTouchMove, { passive: false });
+    el.addEventListener('touchend', onNativeTouchEnd, { passive: true });
+    el.addEventListener('touchcancel', onNativeTouchEnd, { passive: true });
+
+    return () => {
+      el.removeEventListener('touchstart', onNativeTouchStart);
+      el.removeEventListener('touchmove', onNativeTouchMove);
+      el.removeEventListener('touchend', onNativeTouchEnd);
+      el.removeEventListener('touchcancel', onNativeTouchEnd);
+    };
+  }, [isOpen, currentProduct]);
+
   const handleTouchStart = (e) => {
-    if (!e.touches || e.touches.length === 0) return;
+    if (!e.touches || e.touches.length !== 1 || pinchStateRef.current.active) return;
     const touch = e.touches[0];
     // Si glissement depuis le bord gauche (< 45px) ou 1 seule image, laisser le tiroir gérer le swipe retour
     if (touch.clientX < 45 || productImages.length <= 1) return;
@@ -336,7 +405,7 @@ export default function ProductDrawer({
   };
 
   const handleTouchMove = (e) => {
-    if (!isDragging || !e.touches || e.touches.length === 0) return;
+    if (pinchStateRef.current.active || !isDragging || !e.touches || e.touches.length !== 1) return;
     const touch = e.touches[0];
     const diffX = touch.clientX - touchStartX;
     const diffY = touch.clientY - touchStartY;
@@ -990,17 +1059,13 @@ export default function ProductDrawer({
           
           {/* Galerie Photo Plein Cadre Style Amazon (Sans rectangle ni bordure) */}
           <div className="-mx-6 -mt-6 border-b border-[#E8E4DC] bg-[#F7F6F3]">
-            {/* Zone photo bord à bord avec glissement tactile au doigt + clic pour zoomer */}
+            {/* Zone photo bord à bord avec glissement tactile (1 doigt) et zoom direct (2 doigts) */}
             <div 
-              className={`relative w-full h-80 sm:h-96 md:h-[420px] ${currentImgBg.isBlack ? 'bg-black' : 'bg-[#F7F6F3]'} overflow-hidden select-none touch-pan-y flex items-center justify-center cursor-zoom-in`}
+              ref={galleryRef}
+              className={`relative w-full h-80 sm:h-96 md:h-[420px] ${currentImgBg.isBlack ? 'bg-black' : 'bg-[#F7F6F3]'} ${isPinching ? 'overflow-visible z-40' : 'overflow-hidden'} select-none touch-pan-y flex items-center justify-center cursor-grab active:cursor-grabbing`}
               onTouchStart={handleTouchStart}
               onTouchMove={handleTouchMove}
               onTouchEnd={handleTouchEnd}
-              onClick={() => {
-                if (Math.abs(dragOffset) < 6) {
-                  setIsZoomOpen(true);
-                }
-              }}
             >
               {/* Slider des photos avec glissement interactif en temps réel et effet de profondeur */}
               <div 
@@ -1022,9 +1087,21 @@ export default function ProductDrawer({
                         <img 
                           src={imgSrc} 
                           alt={`${currentProduct.name} - Photo ${idx + 1}`} 
-                          className={`w-full h-full object-contain pointer-events-none ${slideBg.isBlack ? '' : 'mix-blend-multiply'} transition-all duration-300 ${
-                            isCurrent ? 'scale-100 opacity-100' : 'scale-90 opacity-40'
+                          className={`w-full h-full object-contain pointer-events-none ${slideBg.isBlack ? '' : 'mix-blend-multiply'} ${
+                            isPinching && isCurrent
+                              ? ''
+                              : `transition-all duration-300 ${isCurrent ? 'scale-100 opacity-100' : 'scale-90 opacity-40'}`
                           }`}
+                          style={
+                            isCurrent
+                              ? {
+                                  transform: `translate3d(${pinchOffset.x}px, ${pinchOffset.y}px, 0) scale(${pinchScale})`,
+                                  transition: isPinching
+                                    ? 'none'
+                                    : 'transform 240ms cubic-bezier(0.22, 1, 0.36, 1)',
+                                }
+                              : undefined
+                          }
                           onError={(e) => {
                             e.currentTarget.onerror = null;
                             e.currentTarget.src = `https://placehold.co/600x600/121216/d4af37?text=${encodeURIComponent(currentProduct.name)}`;
@@ -1041,24 +1118,6 @@ export default function ProductDrawer({
                   );
                 })}
               </div>
-
-              {/* Icône discrète indiquant que la photo est zoomable */}
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setIsZoomOpen(true);
-                }}
-                className={`absolute bottom-3 right-3 z-10 w-8 h-8 rounded-full flex items-center justify-center shadow-sm transition-all active:scale-95 cursor-pointer ${
-                  currentImgBg.isBlack
-                    ? 'bg-white/15 hover:bg-white/25 text-white border border-white/20'
-                    : 'bg-white/90 hover:bg-white text-zinc-700 hover:text-gold border border-[#E8E4DC]'
-                }`}
-                title="Agrandir / Zoomer la photo"
-                aria-label="Agrandir la photo"
-              >
-                <ZoomIn className="w-4 h-4" aria-hidden="true" />
-              </button>
             </div>
 
             {/* Points indicateurs de pagination avec transition dynamique */}
@@ -1637,16 +1696,6 @@ export default function ProductDrawer({
 
         </div>
       </aside>
-
-      {/* Visionneuse Plein Écran Zoomable (Pinch, Double-Tap, Molette, Boutons +/-) */}
-      <ImageZoomModal
-        isOpen={isZoomOpen}
-        onClose={() => setIsZoomOpen(false)}
-        images={productImages}
-        initialIndex={activeImageIndex}
-        productName={currentProduct.name}
-        isDarkBg={currentImgBg.isBlack}
-      />
     </>
   );
 }

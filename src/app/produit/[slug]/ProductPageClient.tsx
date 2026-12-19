@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import {
   ChevronLeft,
@@ -11,10 +11,8 @@ import {
   Store,
   ShoppingBag,
   HardDrive,
-  ZoomIn,
 } from "lucide-react";
 import CartDrawer from "@/components/CartDrawer";
-import ImageZoomModal from "@/components/ImageZoomModal";
 import { formatPrice } from "@/lib/formatPrice";
 import { getProductUrl } from "@/lib/seo";
 import { isAppleBrand } from "@/lib/productValidation";
@@ -103,7 +101,53 @@ export default function ProductPageClient({
   }, [product]);
 
   const [activeImageIdx, setActiveImageIdx] = useState(0);
-  const [isZoomOpen, setIsZoomOpen] = useState(false);
+  const photoRef = useRef<HTMLDivElement | null>(null);
+  const pinchRef = useRef({ active: false, startDist: 1, startMidX: 0, startMidY: 0 });
+  const [isPinching, setIsPinching] = useState(false);
+  const [pinchScale, setPinchScale] = useState(1);
+  const [pinchOffset, setPinchOffset] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const el = photoRef.current;
+    if (!el) return;
+    const getDist = (t: TouchList) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    const getMid = (t: TouchList) => ({ x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 });
+
+    const onStart = (e: TouchEvent) => {
+      if (e.touches.length === 2) {
+        const mid = getMid(e.touches);
+        pinchRef.current = { active: true, startDist: getDist(e.touches) || 1, startMidX: mid.x, startMidY: mid.y };
+        setIsPinching(true);
+      }
+    };
+    const onMove = (e: TouchEvent) => {
+      if (e.touches.length === 2 && pinchRef.current.active) {
+        e.preventDefault();
+        const mid = getMid(e.touches);
+        setPinchScale(Math.min(3.5, Math.max(1, getDist(e.touches) / pinchRef.current.startDist)));
+        setPinchOffset({ x: mid.x - pinchRef.current.startMidX, y: mid.y - pinchRef.current.startMidY });
+      }
+    };
+    const onEnd = (e: TouchEvent) => {
+      if (pinchRef.current.active && e.touches.length < 2) {
+        pinchRef.current.active = false;
+        setIsPinching(false);
+        setPinchScale(1);
+        setPinchOffset({ x: 0, y: 0 });
+      }
+    };
+
+    el.addEventListener("touchstart", onStart, { passive: true });
+    el.addEventListener("touchmove", onMove, { passive: false });
+    el.addEventListener("touchend", onEnd, { passive: true });
+    el.addEventListener("touchcancel", onEnd, { passive: true });
+    return () => {
+      el.removeEventListener("touchstart", onStart);
+      el.removeEventListener("touchmove", onMove);
+      el.removeEventListener("touchend", onEnd);
+      el.removeEventListener("touchcancel", onEnd);
+    };
+  }, []);
   const [selectedColor, setSelectedColor] = useState<string>(colors[0] || "");
   const [selectedStorage, setSelectedStorage] = useState<string>(
     storageOptions[0]?.capacity || ""
@@ -320,26 +364,22 @@ export default function ProductPageClient({
           {/* Galerie d'images */}
           <div className="p-6 sm:p-10 bg-white flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-r border-[#E8E4DC]">
             <div
-              onClick={() => setIsZoomOpen(true)}
-              className="relative w-full max-w-md aspect-square flex items-center justify-center cursor-zoom-in group"
-              title="Cliquer pour zoomer"
+              ref={photoRef}
+              className={`relative w-full max-w-md aspect-square flex items-center justify-center touch-pan-y select-none ${
+                isPinching ? "z-40 overflow-visible" : "overflow-hidden"
+              }`}
             >
               <img
                 src={images[activeImageIdx]}
                 alt={`${product.name} - Mall des iPhones Ouagadougou`}
-                className="max-w-full max-h-full object-contain transition-transform duration-200 group-hover:scale-[1.02]"
-              />
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setIsZoomOpen(true);
+                className="max-w-full max-h-full object-contain pointer-events-none"
+                style={{
+                  transform: `translate3d(${pinchOffset.x}px, ${pinchOffset.y}px, 0) scale(${pinchScale})`,
+                  transition: isPinching
+                    ? "none"
+                    : "transform 240ms cubic-bezier(0.22, 1, 0.36, 1)",
                 }}
-                className="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-zinc-700 hover:text-gold border border-[#E8E4DC] shadow-sm flex items-center justify-center cursor-pointer"
-                aria-label="Zoomer la photo"
-              >
-                <ZoomIn className="w-4 h-4" />
-              </button>
+              />
             </div>
 
             {images.length > 1 && (
@@ -585,14 +625,6 @@ export default function ProductPageClient({
         removeItem={removeItem}
         onClearCart={() => setCartItems([])}
         onViewProduct={() => setIsCartOpen(false)}
-      />
-
-      <ImageZoomModal
-        isOpen={isZoomOpen}
-        onClose={() => setIsZoomOpen(false)}
-        images={images}
-        initialIndex={activeImageIdx}
-        productName={product.name}
       />
     </div>
   );
