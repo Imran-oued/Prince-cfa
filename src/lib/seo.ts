@@ -2,14 +2,17 @@
  * Utilitaires SEO : URL du site, slugs produits propres et génération de liens canoniques.
  */
 
-const DEFAULT_SITE_URL = "https://princecfa.com";
+const DEFAULT_SITE_URL = "https://princecfamall.com";
 
 export function getSiteUrl(): string {
   const raw =
     process.env.NEXT_PUBLIC_SITE_URL ||
     process.env.SITE_URL ||
     DEFAULT_SITE_URL;
-  return raw.trim().replace(/\/+$/, "");
+  const trimmed = raw.trim().replace(/\/+$/, "");
+  if (!trimmed) return DEFAULT_SITE_URL;
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  return `https://${trimmed}`;
 }
 
 /**
