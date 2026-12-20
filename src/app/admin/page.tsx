@@ -6396,6 +6396,71 @@ export default function AdminPage() {
                   ) : (
                     /* AUTRES CATÉGORIES (Ordinateurs, Motos, TV, Electroménager, etc.) */
                     <>
+                      {/* DÉTAILS OPTIONNELS POUR MOTOS ÉLECTRIQUES (Vitesse max & Autonomie uniquement, non exigibles) */}
+                      {formCategory === "mobility" && (
+                        <div className="p-4 rounded-2xl bg-gold/[0.02] border border-gold/30 space-y-3">
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                              {getCategoryIcon("mobility", "w-4 h-4 text-gold")}
+                              <h4 className="text-xs font-bold text-white uppercase tracking-wider">
+                                4. Détails Moto Électrique (Optionnel)
+                              </h4>
+                            </div>
+                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-gold/10 text-gold border border-gold/30">
+                              Facultatif
+                            </span>
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                              <label className="text-[11px] text-zinc-300 uppercase font-bold flex items-center justify-between mb-1">
+                                <span>Vitesse maximale</span>
+                                <span className="text-[10px] text-gold font-mono px-1.5 py-0.2 rounded bg-gold/10 border border-gold/20">
+                                  km/h
+                                </span>
+                              </label>
+                              <div className="relative">
+                                <input
+                                  type="number"
+                                  min={0}
+                                  max={250}
+                                  value={formSpecs.maxSpeedKm !== undefined ? formSpecs.maxSpeedKm : ""}
+                                  onChange={(e) => setFormSpecs({ ...formSpecs, maxSpeedKm: e.target.value })}
+                                  placeholder="Ex: 60"
+                                  className="w-full bg-black/60 border border-white/10 rounded-xl p-3 pr-14 text-white text-xs outline-none focus:border-gold"
+                                />
+                                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] text-gold font-bold pointer-events-none">
+                                  km/h
+                                </span>
+                              </div>
+                            </div>
+
+                            <div>
+                              <label className="text-[11px] text-zinc-300 uppercase font-bold flex items-center justify-between mb-1">
+                                <span>Autonomie annoncée</span>
+                                <span className="text-[10px] text-gold font-mono px-1.5 py-0.2 rounded bg-gold/10 border border-gold/20">
+                                  km
+                                </span>
+                              </label>
+                              <div className="relative">
+                                <input
+                                  type="number"
+                                  min={0}
+                                  max={500}
+                                  value={formSpecs.rangeKm !== undefined ? formSpecs.rangeKm : ""}
+                                  onChange={(e) => setFormSpecs({ ...formSpecs, rangeKm: e.target.value })}
+                                  placeholder="Ex: 80"
+                                  className="w-full bg-black/60 border border-white/10 rounded-xl p-3 pr-12 text-white text-xs outline-none focus:border-gold"
+                                />
+                                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] text-gold font-bold pointer-events-none">
+                                  km
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
                       {/* CARACTÉRISTIQUES SPÉCIFIQUES DYNAMIQUES PAR CATÉGORIE (masqué pour Motos Électriques et Ordinateurs & PC) */}
                       {formCategory !== "mobility" && formCategory !== "computers" && (
                       <div className="p-4 rounded-2xl bg-gold/[0.02] border border-gold/30 space-y-4">
