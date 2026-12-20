@@ -1188,45 +1188,6 @@ export default function ProductDrawer({
             </div>
           )}
 
-          {/* Badge de Performances Spécifiques pour Moto Électrique */}
-          {currentProduct.category === 'mobility' && currentProduct.specs && (
-            <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-2">
-              <div className="flex items-center justify-between text-gold text-xs font-bold uppercase tracking-wider">
-                <span className="flex items-center gap-1.5">
-                  <Zap className="w-4 h-4 text-gold" aria-hidden="true" />
-                  <span>Performances Moto Électrique</span>
-                </span>
-                <span className="text-[10px] text-zinc-600">Écologique · 0% Carburant</span>
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-                <div className="p-2 rounded-xl bg-white border border-[#E8E4DC] shadow-sm">
-                  <span className="text-[9px] text-zinc-600 uppercase font-semibold block">Moteur</span>
-                  <span className="text-sm font-black text-zinc-900">
-                    {currentProduct.specs.motorPower ? `${currentProduct.specs.motorPower} W` : "—"}
-                  </span>
-                </div>
-                <div className="p-2 rounded-xl bg-white border border-[#E8E4DC] shadow-sm">
-                  <span className="text-[9px] text-zinc-600 uppercase font-semibold block">Autonomie</span>
-                  <span className="text-sm font-black text-emerald-600">
-                    {currentProduct.specs.rangeKm ? `${currentProduct.specs.rangeKm} km` : "—"}
-                  </span>
-                </div>
-                <div className="p-2 rounded-xl bg-white border border-[#E8E4DC] shadow-sm">
-                  <span className="text-[9px] text-zinc-600 uppercase font-semibold block">Vitesse</span>
-                  <span className="text-sm font-black text-gold">
-                    {currentProduct.specs.maxSpeedKm ? `${currentProduct.specs.maxSpeedKm} km/h` : "—"}
-                  </span>
-                </div>
-                <div className="p-2 rounded-xl bg-white border border-[#E8E4DC] shadow-sm">
-                  <span className="text-[9px] text-zinc-600 uppercase font-semibold block">Batterie</span>
-                  <span className="text-sm font-black text-zinc-900">
-                    {currentProduct.specs.batteryCapacityWh ? `${currentProduct.specs.batteryCapacityWh} Wh` : (currentProduct.specs.batteryVoltage ? `${currentProduct.specs.batteryVoltage}V` : "—")}
-                  </span>
-                </div>
-              </div>
-            </div>
-          )}
-
           {/* Badge de Spécifications Clés pour Ordinateurs */}
           {currentProduct.category === 'computers' && currentProduct.specs && (
             <div className="p-3.5 rounded-2xl bg-blue-500/10 border border-blue-500/30 space-y-2">
