@@ -221,11 +221,15 @@ export function validateAndCleanProduct(raw: ProductInput): ValidationResult {
   }
   const cleanedSpecs: Record<string, any> = {};
 
+  // Pour Motos Électriques (mobility) et Ordinateurs & PC (computers), la section Spécifications
+  // est masquée dans l'interface admin : ne pas bloquer l'enregistrement sur ces champs.
+  const skipRequiredSpecs = category === "mobility" || category === "computers";
+
   for (const field of catConfig.fields) {
     const rawVal = rawSpecs[field.key];
     const hasValue = rawVal !== undefined && rawVal !== null && String(rawVal).trim() !== "";
 
-    if (field.required && !hasValue) {
+    if (field.required && !hasValue && !skipRequiredSpecs) {
       errors[`specs_${field.key}`] = `Le champ spécifique "${field.label}" est obligatoire pour la catégorie ${catConfig.label}.`;
       continue;
     }

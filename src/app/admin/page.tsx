@@ -6396,7 +6396,8 @@ export default function AdminPage() {
                   ) : (
                     /* AUTRES CATÉGORIES (Ordinateurs, Motos, TV, Electroménager, etc.) */
                     <>
-                      {/* CARACTÉRISTIQUES SPÉCIFIQUES DYNAMIQUES PAR CATÉGORIE */}
+                      {/* CARACTÉRISTIQUES SPÉCIFIQUES DYNAMIQUES PAR CATÉGORIE (masqué pour Motos Électriques et Ordinateurs & PC) */}
+                      {formCategory !== "mobility" && formCategory !== "computers" && (
                       <div className="p-4 rounded-2xl bg-gold/[0.02] border border-gold/30 space-y-4">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
@@ -6486,6 +6487,7 @@ export default function AdminPage() {
                           })}
                         </div>
                       </div>
+                      )}
 
                       {/* VARIANTES MULTI-STOCKAGE (UNIQUEMENT SI LA CATÉGORIE LE SUPPORTE) */}
                       {getCategoryConfig(formCategory).supportsStorageVariants && (
