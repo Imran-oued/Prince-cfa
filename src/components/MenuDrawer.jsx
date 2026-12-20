@@ -174,10 +174,6 @@ export default function MenuDrawer({
           
           {/* Section Navigation Rapide */}
           <div className="space-y-3">
-            <h3 className="text-[11px] font-bold text-zinc-600 uppercase tracking-[0.2em]">
-              Rayons & Collections
-            </h3>
-            
             <div className="flex flex-col gap-2">
               {categories.map((cat) => {
                 const IconComponent = cat.icon;
