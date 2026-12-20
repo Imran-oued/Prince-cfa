@@ -30,7 +30,7 @@ if (!globalForCache.__princeCfaProductsCache) {
 }
 
 const cacheState = globalForCache.__princeCfaProductsCache;
-const PRODUCTS_TTL_MS = 5 * 60 * 1000; // 5 minutes (invalidé instantanément à chaque modif admin)
+const PRODUCTS_TTL_MS = 30 * 60 * 1000; // 30 minutes (invalidé instantanément à chaque modif admin)
 const FALLBACK_TTL_MS = 5 * 1000; // 5 secondes seulement en cas d'indisponibilité temporaire Firestore
 const PERMANENTLY_EXCLUDED_IDS = new Set(["pcfa-promo-vip-pack", "pcfa-se3", "pcfa-18"]);
 
