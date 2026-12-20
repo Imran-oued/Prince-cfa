@@ -17,6 +17,9 @@ const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  alternates: {
+    canonical: "./",
+  },
   title: {
     default: "Mall des iPhones — Prince CFA | Boutique High-Tech à Ouagadougou",
     template: "%s",
