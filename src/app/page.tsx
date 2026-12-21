@@ -549,8 +549,7 @@ export default function Home() {
   });
   const isInitialCartMount = useRef(true);
 
-  // 0. Hydratation instantanée (0ms) depuis le cache localStorage + fusion des nouveautés du catalogue par défaut
-  // Évite tout délai ou disparition temporaire d'un nouveau produit (ex: iPhone Duo) avant la réponse de /api/products
+  // 0. Hydratation instantanée (0ms) depuis le cache localStorage (sans réinjecter d'anciens produits supprimés)
   useEffect(() => {
     try {
       const savedProducts = localStorage.getItem("prince_cfa_products");
@@ -560,10 +559,10 @@ export default function Home() {
           const valid = parsed.filter((p: any) => p && p.id && p.name && typeof p.price === 'number');
           if (valid.length > 0) {
             const cachedIds = new Set(valid.map((p: any) => String(p.id)));
-            const missingDefaults = (defaultProducts as Product[]).filter(
-              dp => dp && dp.id && !cachedIds.has(String(dp.id)) && !EXCLUDED_PRODUCT_IDS.has(String(dp.id))
-            );
-            setLocalProducts(sanitizeCatalogProducts([...valid, ...missingDefaults]));
+            // Garantir uniquement la présence immédiate du produit phare récent (iPhone Duo) si absent d'un vieux cache
+            const duoDefault = (defaultProducts as Product[]).find(dp => String(dp.id) === "pcfa-18duo");
+            const hydrated = duoDefault && !cachedIds.has("pcfa-18duo") ? [...valid, duoDefault] : valid;
+            setLocalProducts(sanitizeCatalogProducts(hydrated));
           }
         }
       }
@@ -614,24 +613,58 @@ export default function Home() {
     }
   }, []);
 
-  // Charger les produits : API serveur en priorité (cache mémoire), puis fallback localStorage
+  // Charger les produits : API serveur en priorité (cache mémoire Firestore), sans jamais écraser un vrai catalogue par un fallback
   useEffect(() => {
-    async function loadProducts() {
+    let retryTimer: ReturnType<typeof setTimeout> | null = null;
+    let isCancelled = false;
+
+    async function loadProducts(attempt = 0) {
       try {
-        // 1. Essayer l'API serveur optimisée avec cache mémoire (protection et isolation complète de Firestore)
-        const apiRes = await fetch("/api/products", { 
+        const apiRes = await fetch("/api/products", {
           cache: "no-store",
           headers: {
             "Cache-Control": "no-cache",
             "Pragma": "no-cache"
           }
         }).catch(() => null);
+
+        if (isCancelled) return;
+
         if (apiRes && apiRes.ok) {
+          const headerSource = apiRes.headers.get("x-catalog-source");
           const apiData = await apiRes.json().catch(() => null);
+          const catalogSource = apiData?.source || headerSource || "firestore";
+
           if (apiData?.success && Array.isArray(apiData.products) && apiData.products.length > 0) {
             const valid = apiData.products.filter((p: any) => p && p.id && p.name && typeof p.price === 'number');
             if (valid.length > 0) {
               const sanitized = sanitizeCatalogProducts(valid);
+
+              if (catalogSource === "fallback") {
+                // Ne JAMAIS écraser un vrai catalogue Firestore déjà en cache par le fallback par défaut
+                const hasCachedCloud = (() => {
+                  try {
+                    const saved = localStorage.getItem("prince_cfa_products");
+                    if (!saved) return false;
+                    const parsed = JSON.parse(saved);
+                    return Array.isArray(parsed) && parsed.length > 0;
+                  } catch {
+                    return false;
+                  }
+                })();
+
+                if (!hasCachedCloud) {
+                  setLocalProducts(sanitized);
+                }
+
+                // Retenter silencieusement 3s plus tard (jusqu'à 2 retries) pour récupérer Firestore dès que prêt
+                if (attempt < 2 && !isCancelled) {
+                  retryTimer = setTimeout(() => loadProducts(attempt + 1), 3000);
+                }
+                return;
+              }
+
+              // Source Firestore confirmée : mise à jour de l'affichage ET du cache localStorage
               setLocalProducts(sanitized);
               try {
                 localStorage.setItem("prince_cfa_products", JSON.stringify(sanitized));
@@ -705,6 +738,10 @@ export default function Home() {
       setLocalProducts(sanitizeCatalogProducts(defaultProducts));
     }
     loadProducts();
+    return () => {
+      isCancelled = true;
+      if (retryTimer) clearTimeout(retryTimer);
+    };
   }, []);
 
   // Défilement horizontal naturel des catégories et marques

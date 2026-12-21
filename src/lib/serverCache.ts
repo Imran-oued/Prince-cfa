@@ -39,7 +39,7 @@ function buildCacheEntry(
   ttlMs: number,
   source: "firestore" | "fallback"
 ): ProductsCacheEntry {
-  const jsonString = JSON.stringify({ success: true, products });
+  const jsonString = JSON.stringify({ success: true, source, products });
   // Générer un ETag déterministe et ultra-rapide basé sur la taille et le contenu
   let hash = 0;
   for (let i = 0; i < jsonString.length; i = i + 16) {
@@ -151,10 +151,27 @@ async function loadProductsCacheEntry(): Promise<ProductsCacheEntry> {
   cacheState.inFlight = (async () => {
     let deletedSet: Set<string> = new Set();
     try {
-      const [cloudProducts, deletedIds] = await Promise.all([
-        getFirestoreProducts().catch(() => null),
-        getDeletedProductIds().catch(() => new Set<string>())
-      ]);
+      // Jusqu'à 3 tentatives rapides (0ms, 400ms, 900ms) pour absorber les démarrages à froid Hostinger / reconnexions gRPC Firestore
+      let cloudProducts: any[] | null = null;
+      let deletedIds: Set<string> = new Set();
+      const retryDelays = [0, 400, 900];
+
+      for (let attempt = 0; attempt < retryDelays.length; attempt++) {
+        if (retryDelays[attempt] > 0) {
+          await new Promise((resolve) => setTimeout(resolve, retryDelays[attempt]));
+        }
+        const [cp, dIds] = await Promise.all([
+          getFirestoreProducts().catch(() => null),
+          getDeletedProductIds().catch(() => new Set<string>()),
+        ]);
+        if (dIds instanceof Set && dIds.size > 0) {
+          deletedIds = dIds;
+        }
+        if (cp && Array.isArray(cp)) {
+          cloudProducts = cp;
+          break;
+        }
+      }
 
       deletedSet = deletedIds instanceof Set ? deletedIds : new Set<string>();
 

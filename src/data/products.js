@@ -908,7 +908,6 @@ export const products = [
     "warranty": "Garantie 1 Mois",
     "brand": "Iphones",
     "price": 400000,
-    "salePrice": 375000,
     "shortDesc": "Boîtier en titane ultra-résistant, téléobjectif périscopique zoom 5x, puce A17 Pro et USB-C.",
     "image": "/products/apple/iphone-15-pro-naturaltitanium.png",
     "rating": 5,
@@ -2719,7 +2718,6 @@ export const products = [
     "category": "mobility",
     "brand": "Honda",
     "price": 925000,
-    "salePrice": 890000,
     "image": "/products/mobility/honda-scooter-vert.jpg",
     "rating": 4.9,
     "colors": [
