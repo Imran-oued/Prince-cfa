@@ -68,10 +68,11 @@ export const metadata: Metadata = {
     ],
     shortcut: "/favicon.ico",
   },
+  applicationName: "P.CFA Mall",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Mall des iPhones",
+    title: "P.CFA Mall",
   },
 };
 
@@ -96,8 +97,6 @@ export default function RootLayout({
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="shortcut icon" href="/favicon.ico" />
-        <meta name="apple-mobile-web-app-title" content="Mall des iPhones" />
-        <meta name="application-name" content="Mall des iPhones" />
       </head>
       <body suppressHydrationWarning className="min-h-full flex flex-col bg-[#F5F3EE] text-[#18181B]">
         {children}

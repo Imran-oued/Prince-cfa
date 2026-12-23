@@ -1,6 +1,6 @@
 {
-  "name": "Prince CFA Admin",
-  "short_name": "Prince CFA Admin",
+  "name": "CFA Admin",
+  "short_name": "CFA Admin",
   "description": "Panneau d'administration officiel Prince CFA Ouagadougou",
   "start_url": "/admin",
   "scope": "/admin",

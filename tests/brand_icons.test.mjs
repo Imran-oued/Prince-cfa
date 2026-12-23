@@ -33,7 +33,7 @@ test("Brand Icons 2: Le manifest.json est valide et intègre les icônes de la m
   const manifestPath = path.join(process.cwd(), "public", "manifest.json");
   const content = JSON.parse(fs.readFileSync(manifestPath, "utf-8"));
 
-  assert.equal(content.short_name, "Mall des iPhones");
+  assert.equal(content.short_name, "P.CFA Mall");
   assert.ok(Array.isArray(content.icons) && content.icons.length >= 3);
   assert.ok(content.icons.some(i => i.src === "/apple-touch-icon.png"));
   assert.ok(content.icons.some(i => i.src === "/icon-192.png"));
@@ -53,7 +53,7 @@ test("Brand Icons 4: Le admin-manifest.json est configuré pour l'installation a
   const adminManifestPath = path.join(process.cwd(), "public", "admin-manifest.json");
   assert.ok(fs.existsSync(adminManifestPath), "admin-manifest.json doit exister");
   const content = JSON.parse(fs.readFileSync(adminManifestPath, "utf-8"));
-  assert.equal(content.short_name, "Prince CFA Admin");
+  assert.equal(content.short_name, "CFA Admin");
   assert.equal(content.start_url, "/admin");
   assert.equal(content.scope, "/admin");
 });
