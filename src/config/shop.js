@@ -104,3 +104,18 @@ export const SHOP_CONFIG = {
     }
   }
 };
+
+// Verrouillage profond (Object.freeze) des coordonnées de paiement officielles contre toute altération en mémoire (anti-XSS/tampering)
+function deepFreeze(obj) {
+  if (!obj || typeof obj !== "object") return obj;
+  Object.freeze(obj);
+  for (const key of Object.keys(obj)) {
+    const val = obj[key];
+    if (val && typeof val === "object" && !Object.isFrozen(val)) {
+      deepFreeze(val);
+    }
+  }
+  return obj;
+}
+
+deepFreeze(SHOP_CONFIG);

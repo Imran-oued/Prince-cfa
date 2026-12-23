@@ -175,10 +175,16 @@ export default function CartDrawer({
   };
 
   // Code USSD interactif Orange Money (Burkina Faso) : *144*3*8451921*montant#
-  const orangeNumber = SHOP_CONFIG.paymentMethods.orange_money?.merchantCode || SHOP_CONFIG.paymentMethods.orange_money?.number || "8451921";
-  const ussdPrefix = SHOP_CONFIG.paymentMethods.orange_money?.ussdPrefix || "*144*3*";
-  const ussdCodeString = `${ussdPrefix}${orangeNumber}*${totalPrice}#`;
-  const telUssdUrl = `tel:${ussdPrefix}${orangeNumber}*${totalPrice}%23`;
+  // Protection anti-falsification : code marchand officiel verrouillé et validation stricte par regex
+  const OFFICIAL_ORANGE_MERCHANT_CODE = "8451921";
+  const OFFICIAL_USSD_PREFIX = "*144*3*";
+  const safeUssdAmount = Math.max(0, Math.round(Number(totalPrice) || 0));
+  const candidateUssd = `${OFFICIAL_USSD_PREFIX}${OFFICIAL_ORANGE_MERCHANT_CODE}*${safeUssdAmount}#`;
+  const isValidOfficialUssd = /^\*144\*3\*8451921\*\d+#$/.test(candidateUssd);
+  const ussdCodeString = isValidOfficialUssd
+    ? candidateUssd
+    : `${OFFICIAL_USSD_PREFIX}${OFFICIAL_ORANGE_MERCHANT_CODE}*0#`;
+  const telUssdUrl = `tel:${ussdCodeString.replace("#", "%23")}`;
 
   // Copier le code USSD complet
   const handleCopyUssd = () => {
@@ -784,6 +790,13 @@ export default function CartDrawer({
                             )}
                           </button>
                         </div>
+                        <p className="text-[10px] text-zinc-600 flex items-start gap-1.5 pt-1 leading-snug">
+                          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 mt-0.5" aria-hidden="true" />
+                          <span>
+                            Vérifiez toujours que le nom affiché sur votre téléphone est bien{" "}
+                            <strong className="text-zinc-900">SANA OMAR MALL DES IPHONES (8451921)</strong> avant de confirmer.
+                          </span>
+                        </p>
                       </div>
 
                       {/* Champ Référence SMS Orange Money */}
